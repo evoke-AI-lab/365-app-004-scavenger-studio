@@ -5,7 +5,7 @@ export const design = {
     head: '#app > header.mast',
     guide: 'w:learn',
     demo: 'w:stage',
-    nav: [],
+    nav: ['w:mExplore', 'w:mShow', 'w:mMake'],
     undo: 'w:mUndo',
     redo: 'w:mRedo',
     files: [
