@@ -26,6 +26,7 @@ import {
 } from './trade-prints.js'
 import {
   missions,
+  inventionCode,
   calls,
   goods,
   properties,
@@ -54,7 +55,7 @@ import {
 // link is now LAB so L01 to L100 form a continuous route for children.
 const entry=location.hash.slice(1).toUpperCase()
 const loaded=Math.max(0,rounds.findIndex(m=>m.code===entry))
-const inventionCodes=missions.map((m,i)=>i===0?'SHOW':m.code==='L12'?'LAB':'I'+m.code.slice(1))
+const inventionCodes = missions.map(inventionCode)
 const missionIndex=inventionCodes.indexOf(entry)
 let mode = missionIndex>0?'map':missionIndex===0?'easy':'play',
   selection = 0,
@@ -80,14 +81,42 @@ const bar = (a, n, ic, cl = '', v = '', attrs = '') => btn(a, n, ic, 'only ' + c
 const article = (act, v, name, html, cls = '', attrs = '') =>
   `<button type="button" class="${cls}" data-w="${act}" data-v="${esc(v)}" aria-label="${esc(name)}" ${attrs}>${html}</button>`
 const picture = (x, c = '') => `<img class="${c}" src="${imageOf(x)}" draggable="false" alt="${esc(x.name)}">`
+// Only disambiguate duplicates. Keep the original name in work files and cards.
+const itemLabel = (s, item) => s.items.some((x) => x.id !== item.id && x.name === item.name)
+  ? item.name + '（' + (s.items.indexOf(item) + 1) + ' 號）'
+  : item.name
 const field = (k, label, v, n, ph = '', more = false) =>
-  `<label class="mField"><span>${label}</span>${more ? `<textarea maxlength="${n}" id="${k}" placeholder="${esc(ph)}">${esc(v)}</textarea>` : `<input id="${k}" autocomplete="off" maxlength="${n}" value="${esc(v)}" placeholder="${esc(ph)}">`}</label>`
+  `<label class="mField"><span>${label} <small>最多 ${n} 字</small></span>${more ? `<textarea maxlength="${n}" id="${k}" placeholder="${esc(ph)}">${esc(v)}</textarea>` : `<input id="${k}" autocomplete="off" maxlength="${n}" value="${esc(v)}" placeholder="${esc(ph)}">`}</label>`
 const footName = (e) => e?.closest('dialog')
 const code = () => {
   if ($('.mIsland[open]')) return 'MAP'
   if(mode==='play')return rounds[game.read().index].code
   if(mode!=='map')return 'SHOW'
   return inventionCodes[missions.indexOf(info(read()))]||'LAB'
+}
+// Render every level immediately. When children skip ahead quickly, keep
+// WebKit's history write limit from interrupting the surrounding classroom.
+let recentWrites = [], pendingWrite
+function syncAddress() {
+  const scene = code()
+  if (scene === lastScene) return
+  lastScene = scene
+  clearTimeout(pendingWrite)
+  const previous = location.hash
+  if (previous === '#' + scene) return
+  const write = () => {
+    // A new classroom link or the map may have taken over in the meantime.
+    if (location.hash !== previous || code() !== scene) return
+    try {
+      history.replaceState(history.state, '', '#' + scene)
+      recentWrites.push(performance.now())
+    } catch {}
+  }
+  // Keep ordinary taps synchronous. Only group writes during a burst.
+  const now = performance.now()
+  recentWrites = recentWrites.filter((time) => now - time < 1000)
+  if (recentWrites.length >= 6) pendingWrite = setTimeout(write, 160)
+  else write()
 }
 function move(where, scroll = true) {
   if (where === 'map' && !read().mission) {
@@ -109,7 +138,7 @@ $('#app').innerHTML =
       btn('mFile', '檔案', 'FolderOpen', 'ghost'),
   ) + `<main id="mMain" aria-label="收買佬遊戲"><div class="mLoad">正在準備攤位…</div></main>`
 const main = $('#mMain')
-const board = playBoard(main, game)
+const board = playBoard(main, game, syncAddress)
 function opening(s) {
   return `<section class="mHero">
  <div class="mIllustration"><img src="${cart}" draggable="false" alt="橘貓推着一輛載滿材料的小車上街。"></div>
@@ -147,7 +176,7 @@ function collection(s) {
  ${n ? btn('mPresent', '猜猜是甚麼', 'Presentation', 'mYellow') : ''}</div>
  ${
    n
-     ? `<div class="mItemGrid">${s.items.map((j) => article('mItem', j.id, '介紹' + j.name, `<div>${picture(j)}${j.stamp ? `<i>${icon('Check', 19)} 已介紹</i>` : ''}${j.audio ? '<u>' + icon('Volume2', 20) + '</u>' : ''}</div><span>${esc(j.name)}<small>× ${j.count}</small></span>`, 'mPolaroid')).join('')}
+     ? `<div class="mItemGrid">${s.items.map((j) => article('mItem', j.id, '介紹' + itemLabel(s, j), `<div>${picture(j)}${j.stamp ? `<i>${icon('Check', 19)} 已介紹</i>` : ''}${j.audio ? '<u>' + icon('Volume2', 20) + '</u>' : ''}</div><span>${esc(itemLabel(s, j))}<small>× ${j.count}</small></span>`, 'mPolaroid')).join('')}
  </div><div class="mLast">${btn('mMissions', s.mission ? '加入發明圖' : '帶着材料接任務', 'ArrowRight', 'pale')}</div>`
      : `<div class="mEmpty"><button type="button" data-w="mKit"><span>不方便拍照？試用這些物件。</span><div>${[1, 0, 9, 4, 5, 10].map((i) => `<img src="${kit[i]}" alt="${goods[i][0]}">`).join('')}</div></button></div>`
  }`
@@ -162,8 +191,8 @@ function storePanel(s, a) {
      return article(
        'mPick',
        x.id,
-       '選' + x.name,
-       `${picture(x)}<span>${esc(x.name)}</span><small>${used ? '用 ' + used + ' / ' + x.count : '× ' + x.count}</small>`,
+       '選' + itemLabel(s, x),
+       `${picture(x)}<span>${esc(itemLabel(s, x))}</span><small>${used ? '用 ' + used + ' / ' + x.count : '× ' + x.count}</small>`,
        'mBin' + (used > x.count ? ' short' : '') + (without === x.id ? ' faded' : ''),
        `aria-pressed="${x.id === selection}" data-material="${x.id}"`,
      )
@@ -179,8 +208,8 @@ function linkBox(s, l, r) {
   return article(
     'mLinkDetail',
     r.id + '-' + x.id,
-    (gone ? '還原' : '修改') + x.name + '與' + (r.name || r.hint) + '的關係',
-    `<div>${picture(x)}<b>${esc(x.name)}<small>× ${l.n}</small></b></div><span>${gone ? '已移除' : l.why ? '因為' + esc(l.why) : '為何選用它？'}</span>`,
+    (gone ? '還原' : '修改') + itemLabel(s, x) + '與' + (r.name || r.hint) + '的關係',
+    `<div>${picture(x)}<b>${esc(itemLabel(s, x))}<small>× ${l.n}</small></b></div><span>${gone ? '已移除' : l.why ? '因為' + esc(l.why) : '為何選用它？'}</span>`,
     'mRelation' + (gone ? ' gone' : ''),
   )
 }
@@ -207,7 +236,7 @@ function caption(s, a) {
   const m = s.mission
   if (without) {
     const x = stock(s, without)
-    return `<b>暫時移除${esc(x.name)}</b><span>${a.affected.length ? esc(a.affected.map((r) => roleName(m, r)).join('、')) + ' 缺少材料。可以怎樣改進？' : '這件材料還未連接任何分支。'}</span>${btn('mPut', '放回', 'Undo2', 'pale')}`
+    return `<b>暫時移除${esc(itemLabel(s, x))}</b><span>${a.affected.length ? esc(a.affected.map((r) => roleName(m, r)).join('、')) + ' 缺少材料。可以怎樣改進？' : '這件材料還未連接任何分支。'}</span>${btn('mPut', '放回', 'Undo2', 'pale')}`
   }
   if (selected())
     return `<b>${esc(selected().name)}有甚麼用途？</b><span>選一個分支，再說明理由。</span>${btn('mCancelPick', '取消', 'X', 'ghost')}`
@@ -257,12 +286,7 @@ function render(cause) {
   }
   $('[data-w=mUndo]').disabled = !active().back()
   $('[data-w=mRedo]').disabled = !active().forward()
-  if (code() !== lastScene) {
-    lastScene = code()
-    try {
-      history.replaceState(null, '', '#' + code())
-    } catch {}
-  }
+  syncAddress()
   if (pendingFocus) {
     const el = $('[data-branch="' + pendingFocus + '"]')
     if (el && innerWidth < 760) el.scrollIntoView({ block: 'nearest' })
@@ -403,7 +427,7 @@ function samples(then) {
     chosen = new Set()
   const d = panel(
     then ? '選一件材料' : '材料店',
-    `<p class="wminor">${then ? '為這個部分選一件材料。' : '可以選用以下物件。再次選取同一件物件可增加數量。'}</p>
+    `<p class="wminor">${then ? '為這個部分選一件材料。' : '再按一下可取消。想增加數量？先按「放入箱」，再回來選。相同物件會合併，沿用第一次的口令。'}</p>
  <div class="mKit">${goods.map(([name, count], i) => article('mSelectKit', i, name, `<img alt="" src="${kit[i]}"><span>${name}<small>×${count}</small></span><b>${icon('Check', 18)}</b>`, '', 'aria-pressed="false"')).join('')}</div>`,
     'mKitRoom',
     then
@@ -412,11 +436,15 @@ function samples(then) {
   )
   function confirm() {
     let next = s,
-      last
+      last, capped = false
     for (const i of chosen) {
       const x = next.items.find((z) => z.sample === i && z.name === goods[i][0])
       if (x) {
-        if (!then) next = changeObject(next, x.id, { count: Math.min(99, x.count + goods[i][1]) })
+        if (!then) {
+          const total = x.count + goods[i][1]
+          if (total > 99) capped = true
+          if (x.count < 99) next = changeObject(next, x.id, { count: Math.min(99, total) })
+        }
         last = x
       } else {
         if (next.items.length >= MAX_GOODS) {
@@ -431,6 +459,7 @@ function samples(then) {
     selection = without = 0
     project.commit(next)
     d.close()
+    if (capped) tell('每款最多 99 件，已保留 99 件。')
     if (then) then(last)
   }
   on(
@@ -453,9 +482,53 @@ function samples(then) {
   )
 }
 function quantity(key, n, label = '數量') {
-  return `<div class="mQuantity"><span>${label}</span><div>${bar('mQty', '減一', 'Minus', 'ghost', -1)}<input aria-label="${label}" type="number" inputmode="numeric" min="1" max="99" value="${n}" id="${key}">${bar('mQty', '加一', 'Plus', 'ghost', 1)}</div></div>`
+  return `<div class="mQuantity"><span>${label} <small id="${key}Limit" aria-live="polite">1 至 99</small></span><div>${bar('mQty', '減一', 'Minus', 'ghost', -1)}<input aria-label="${label}" aria-describedby="${key}Limit" type="number" inputmode="numeric" min="1" max="99" value="${n}" id="${key}">${bar('mQty', '加一', 'Plus', 'ghost', 1)}</div></div>`
 }
 const qty = (k, d) => clamp(Math.floor(+$('#' + k, d).value || 1), 1, 99)
+function watchQuantity(d, key) {
+  const input = $('#' + key, d)
+  const limit = $('#' + key + 'Limit', d)
+  const update = () => {
+    const n = qty(key, d)
+    const clipped = input.valueAsNumber !== n
+    limit.textContent = clipped ? '1 至 99，將改為 ' + n : '1 至 99'
+    return clipped
+  }
+  input.addEventListener('input', update)
+  return {
+    step(v) {
+      input.value = clamp(qty(key, d) + +v, 1, 99)
+      update()
+    },
+    confirm() {
+      if (update()) tell('數量已調整為 ' + qty(key, d) + '。')
+    },
+  }
+}
+
+function protectItemDraft(d, changed) {
+  const leave = (e) => {
+    if (!d.open || !changed()) return
+    e.preventDefault()
+    e.returnValue = true
+  }
+  window.addEventListener('beforeunload', leave)
+  d.addEventListener('close', () => window.removeEventListener('beforeunload', leave), { once: true })
+  const discard = async (e) => {
+    if (!changed()) return
+    e.preventDefault()
+    e.stopImmediatePropagation()
+    if (await confirmBox('放棄修改？', '關閉後會保留原來的物件。按「取消」可繼續編輯。', '放棄修改')) d.close()
+  }
+  d.addEventListener('cancel', discard)
+  d.addEventListener('click', (e) => {
+    if (e.target.closest('[data-w=wDismiss]')) return discard(e)
+    if (e.target !== d) return
+    const r = d.getBoundingClientRect()
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) discard(e)
+  }, true)
+}
+
 function itemPage(id) {
   const original = stock(read(), +id)
   if (!original) return
@@ -471,7 +544,12 @@ function itemPage(id) {
       btn('mShowOne', '讓同學猜', 'Presentation') +
       btn('mKeep', '保存', 'Check', 'fill'),
   )
+  const amount = watchQuantity(d, 'mNumber')
   let audio = original.audio
+  protectItemDraft(d, () =>
+    $('#mItemName', d).value !== original.name || $('#mNote', d).value !== original.note ||
+    $('#mNumber', d).valueAsNumber !== original.count || audio !== original.audio
+  )
   function sound() {
     $('.mAudio', d).innerHTML = audio
       ? `<audio controls src="${audio}"></audio>${bar('mDropVoice', '刪除錄音', 'X', 'ghost')}`
@@ -492,10 +570,11 @@ function itemPage(id) {
     if (['name', 'count', 'note', 'audio'].some((k) => x[k] !== original[k]))
       project.commit(changeObject(read(), x.id, x))
     d.close()
+    amount.confirm()
   }
   on(
     {
-      mQty: (v) => ($('#mNumber', d).value = clamp(qty('mNumber', d) + +v, 1, 99)),
+      mQty: amount.step,
       mKeep: commit,
       mRecord: () => {
         $('audio', d)?.pause()
@@ -636,7 +715,8 @@ function editRole(id, start = false, then = null) {
   )
 }
 function askMaterial(id) {
-  const r = slot(read(), id)
+  const s = read()
+  const r = slot(s, id)
   if (!r) return
   const d = panel(
     '用甚麼製作？',
@@ -646,8 +726,8 @@ function askMaterial(id) {
      article(
        'mMat',
        x.id,
-       x.name,
-       picture(x) + '<span>' + esc(x.name) + '<small>×' + x.count + '</small></span>',
+       itemLabel(s, x),
+       picture(x) + '<span>' + esc(itemLabel(s, x)) + '<small>×' + x.count + '</small></span>',
      ),
    )
    .join('')}</div>`,
@@ -706,15 +786,17 @@ function relation(id, item) {
     free = x.count - used
   const d = panel(
     '為何選用它？',
-    `<div class="mThinkRow"><div>${picture(x)}<strong>${esc(x.name)}</strong></div>${icon('ArrowRight', 26)}<b>${esc(r.name)}</b></div>
+    `<div class="mThinkRow"><div>${picture(x)}<strong>${esc(itemLabel(s, x))}</strong></div>${icon('ArrowRight', 26)}<b>${esc(r.name)}</b></div>
  ${field('mWhy', '因為它…', old?.why || '', 44, '你認為它有甚麼特點？')}
  <div class="mPills mProps">${properties.map((n) => btn('mProp', n, '', '', n)).join('')}</div>
  ${quantity('mAmount', old?.n || 1, '這部分需要多少件？')}
  <div class="mFree" role="status"></div>
- <p class="mSentence" aria-live="polite"></p>`,
+ <p class="mSentence" aria-live="polite"></p>
+ ${old ? '' : '<p class="wminor">關閉只會取消這次連線。功能和材料會保留，可逐一復原。</p>'}`,
     'mMini mRelDialog',
     (old ? btn('mCut', '移除連線', 'Link2', 'ghost') : '') + btn('mConnect', '連接', 'Link', 'fill'),
   )
+  const amount = watchQuantity(d, 'mAmount')
   const why = $('#mWhy', d)
   function readIt() {
     const n = qty('mAmount', d),
@@ -732,7 +814,7 @@ function relation(id, item) {
   on(
     {
       mQty: (v) => {
-        $('#mAmount', d).value = clamp(qty('mAmount', d) + +v, 1, 99)
+        amount.step(v)
         readIt()
       },
       mProp: (v) => {
@@ -749,6 +831,7 @@ function relation(id, item) {
         pendingFocus = id
         d.close()
         project.commit(connect(s, id, item, why.value, qty('mAmount', d)))
+        amount.confirm()
       },
       mCut: () => {
         d.close()
@@ -772,7 +855,7 @@ function removeTest() {
   if (!list.length) return tell('請先連接一件材料。')
   const d = panel(
     '如果缺少它…',
-    `<p>先猜猜哪個部分會受影響，再移除一件材料。</p><div class="mKit">${list.map((x) => article('mGoWithout', x.id, '移除' + x.name, picture(x) + '<span>' + esc(x.name) + '</span>')).join('')}</div>`,
+    `<p>先猜猜哪個部分會受影響，再移除一件材料。</p><div class="mKit">${list.map((x) => article('mGoWithout', x.id, '移除' + itemLabel(s, x), picture(x) + '<span>' + esc(itemLabel(s, x)) + '</span>')).join('')}</div>`,
     'mKitRoom',
   )
   on(
@@ -800,7 +883,7 @@ function explain() {
     const [r, l, x] = list[n]
     $('.whead h2', d).textContent = n + 1 + ' / ' + list.length + '　' + s.mission.name
     $('.wbody', d).innerHTML = `<div class="mTalk known"><div class="mZoom">${picture(x)}</div><div>
- <span>${esc(x.name)} × ${l.n}</span><h3>有甚麼用途<br>${esc(r.name)}？</h3>
+ <span>${esc(itemLabel(s, x))} × ${l.n}</span><h3>有甚麼用途<br>${esc(r.name)}？</h3>
  <p>${shown ? '因為' + esc(l.why) + '，所以可以' + esc(r.name) + '。' : '先自行說明，再查看寫下的理由。'}</p>
  ${shown ? '<div class="mAsk">' + icon('Speech', 22) + '換用其他物件可行嗎？</div>' : ''}</div></div>`
     $('.wfoot', d).innerHTML =
@@ -843,7 +926,7 @@ function physical() {
  <div class="mTestTabs">${resultNames.map((n, i) => btn('mStatus', n, '', 'ghost', i, 'aria-pressed="' + (proof.status === i) + '" ' + (i === 1 && !a.ready ? 'disabled' : ''))).join('')}</div>
  ${a.ready ? '' : '<p class="mFree short">有分支尚未連接，或材料數量不足。記下需要改進的地方，再回去試試。</p>'}
  ${!proof.status && (proof.note || proof.photo) ? '<p class="mFree">下方是上次的記錄。測試新版本後，請更新相片和觀察記錄。</p>' : ''}
- ${field('mTrial', '你觀察到甚麼？下次會怎樣改進？', proof.note, 160, '例如，左邊的車輪經常脫落，我想改用…', true)}
+ ${field('mTrial', '你觀察到甚麼？下次會怎樣改進？', proof.note, 160, info(s).example, true)}
  <div class="mTrialPic"></div>`,
     'mMini',
     btn('mTakeProof', '拍攝實物', 'Camera') + btn('mConfirmTest', '記錄', 'Check', 'fill'),
@@ -965,7 +1048,7 @@ function files() {
           const chosen = new Set()
           const a = panel(
             '選取同學的材料',
-            `<p class="wminor">只加入所選物件的相片、名稱和數量。請先徵得對方同意。</p><div class="mKit">${s.items.map((x) => article('mTeamItem', x.id, x.name, picture(x) + '<span>' + esc(x.name) + '<small>×' + x.count + '</small></span><b>' + icon('Check', 18) + '</b>', '', 'aria-pressed="false"')).join('')}</div>`,
+            `<p class="wminor">只加入所選物件的相片、名稱和數量。請先徵得對方同意。</p><div class="mKit">${s.items.map((x) => article('mTeamItem', x.id, itemLabel(s, x), picture(x) + '<span>' + esc(itemLabel(s, x)) + '<small>×' + x.count + '</small></span><b>' + icon('Check', 18) + '</b>', '', 'aria-pressed="false"')).join('')}</div>`,
             'mKitRoom',
             btn('mMix', '放入我的材料箱', 'Plus', 'fill'),
           )
@@ -1200,7 +1283,7 @@ export function extend() {
   kitReady.then(() => {
     ready = true
     render()
-    if((!entry||entry==='MAP')&&!/^[123]$/.test(new URLSearchParams(location.search).get('ddstep')))board.openMap()
+    if (!entry || entry === 'MAP') board.openMap()
     document.body.dataset.ready = 'yes'
   })
   return {

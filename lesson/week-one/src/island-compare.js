@@ -27,16 +27,17 @@ const opt=(v,i)=>'第 '+(i+1)+' 次 · '+materials[v.id]
 export function compareRuns(level,notes){
  if(!notes.length)return
  const n=notes.length
+ const recent=n===6?'最近六次中的':''
  let choice=n===1?[0]:[n-2,n-1],raf=0,renderers=[],max=0
- let evidence=''
  const title=level.name+'　·　'+(n===1?'回看試驗':'並排重播')
+ // Keep playback reachable while the child scrolls between the two trials.
+ const playback=`<div class="mRunTime">${btn('mRepeatPair','重播','Play','pale')}<input type="range" min="0" max="1" step=".01" aria-label="${n===1?'試驗':'兩次試驗'}的播放時間"><output></output></div>`
  const dialog=panel(title,
     `<p class="mReviewAsk">${n===1?'這次發生了甚麼？換一項條件，再來比較。':'兩次試驗有何不同？拖動時間軸，找出關鍵一刻。'}</p>
     <div class="mPairRuns"></div>
-    <div class="mRunTime">${btn('mRepeatPair','重播','Play','pale')}<input type="range" min="0" max="1" step=".01" aria-label="兩次試驗的播放時間"><output></output></div>
-    <p class="mReviewHint">${icon('Lightbulb')}<span>${n===6?'保留最近六次。':''}${level.flight?'比較發射方向和飛行路線。':level.kind==='bridge'?'留意橋面中間下彎的程度。':'兩次使用同一個模型，格數表示畫面中的相對距離。'}</span></p>`,
+    <p class="mReviewHint">${icon('Lightbulb')}<span>${n===6?'只保留最近六次，按先後次序重新編號。':''}${level.flight?'比較發射方向和飛行路線。':level.kind==='bridge'?'留意橋面中間下彎的程度。':'兩次使用同一個模型，格數表示畫面中的相對距離。'}</span></p>`,
     'mCompareRuns',
-    btn('mBackToGame','返回遊戲','ArrowLeft','ghost')+(document.querySelector('dd365-desk')?btn('mUseEvidence','放入我的回答','NotebookPen','fill'):''),
+    playback+btn('mBackToGame','返回遊戲','ArrowLeft','ghost'),
     ()=>cancelAnimationFrame(raf))
  const holder=$('.mPairRuns',dialog),scrub=$('input',dialog),timer=$('output',dialog),toggle=$('[data-w=mRepeatPair]',dialog)
  function show(time){
@@ -56,10 +57,9 @@ export function compareRuns(level,notes){
    const rows=choice.map(i=>notes[i])
    const runs=rows.map(row=>describeLab(level,level.sites,{...row,misses:0,win:false},true))
    const messages=rows.map((v,i)=>observation(level,v,runs[i].result))
-   evidence=messages.map((x,i)=>'第 '+(choice[i]+1)+' 次，'+x+'。').join('')
    holder.dataset.sides=String(choice.length)
    holder.innerHTML=runs.map((lab,i)=>`<section>
-   <div class="mRunHead"><b>${i===0?'甲':'乙'}</b><select aria-label="${i?'乙':'甲'}組試驗" ${n===1?'disabled':''}>${notes.map((v,j)=>'<option value="'+j+'" '+(choice[i]===j?'selected':'')+'>'+esc(opt(v,j))+'</option>').join('')}</select></div>
+   <div class="mRunHead"><b>${i===0?'甲':'乙'}</b><select aria-label="${i?'乙':'甲'}組試驗" ${n===1?'disabled':''}>${notes.map((v,j)=>'<option value="'+j+'" '+(choice[i]===j?'selected':'')+'>'+esc((recent?'近期':'')+opt(v,j))+'</option>').join('')}</select></div>
    ${lab.scene}<p><b class="mRunVerdict" data-ok="${lab.result.ok}">${lab.result.ok?'成功':'再試'}</b>${esc(messages[i])}</p></section>`).join('')
    const plays=runs.map(l=>l.play())
    renderers=$$('.mBuild',holder).map((scene,i)=>{
@@ -98,10 +98,6 @@ export function compareRuns(level,notes){
      }
      raf=requestAnimationFrame(advance)
    },
-   mUseEvidence:()=>{
-     dialog.close()
-     window.dispatchEvent(new CustomEvent('dd365:add-evidence',{detail:{code:level.code,text:evidence}}))
-   }
  },dialog)
  refresh()
 }

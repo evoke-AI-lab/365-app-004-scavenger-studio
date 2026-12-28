@@ -81,455 +81,230 @@ export function t(locale: Locale, key: Key, values: Record<string, string> = {})
 // The two languages of the shared desk and the authored task prompts.
 export const dd365Texts = {
   'zh-HK': {
-    leadIn: '課堂安排',
-    clarify: '學生卡住時',
-    exitCheck: '離堂前',
-    planExtra: '按時長帶領、追問及評估',
-    overlayTrial: '開啟疊圖實驗',
-    notebookName: '我的練習',
-    bookName: '插圖冊',
-    practiceHint: '插圖冊與練習答案分開儲存。核對和解析不會傳給老師。',
-    numberScope: '派題會帶入這組數值。筆畫、練習和答案不會傳送。',
-    customActivity: '按題目所示的數值推算，只改一項數值再比較。',
-    storyName: '紙偶故事',
-    filmName: '剪接室電影',
-    storySeparate: '故事和電影分開儲存。請返回相應的片場開啟作品。',
-    alsoOpen: '還有另一份作品未儲存',
-    evidenceFull: '證據欄空間不足。請先縮短原有文字。',
-    useReading: '帶入這次觀察',
-    quick: '回答',
-    lab: '探究',
-    labTitle: '我的探究',
-    lessonPlan: '教師教案',
-    planPrint: '預覽及下載教案',
-    coaching: '帶領方法',
-    tryLocal: '另開學生頁試做',
-    openPrompt: '回到題目',
-    drafts: '尚未儲存的回答',
-    myTask: '老師的題目',
-    otherStep: '切換題目',
-    optional: '選填',
-    moreEvidence: '補充做法和證據',
-    returnFile: '請經老師指定的渠道交回這份 PDF。',
-    checkProject: '請到「下載項目」查看最新的作品檔。若已取消，請重新儲存。',
-    checkResponse: '請先在「下載項目」找到這份功課 PDF。取消了下載？請再試一次。',
-    confirmed: '已找到作品檔',
-    confirmPdf: '已找到這份 PDF',
-    stillWorking: '尚未儲存',
-    checked: '已確認保留這個版本。',
-    returnNotice: '請將這份 PDF 交給老師。',
-    noAuto: '離開前請儲存進度。下次按「開啟舊作」選取作品檔。',
-    privateReturn: '只會下載這一題的回答。其他題目的草稿保留在本頁。',
-    startHere: '開始試驗',
-    labWrite: '記下發現',
-    typeGame: '遊戲',
-    typeStudio: '創作實驗',
-    typeTool: '學習工具',
-    typeLab: '探究實驗室',
-    caseLabel: '題號',
-    answersOnly: '作品和功課分開儲存。',
-    checkEdit: '這份回答有新改動，請重新下載。',
-    again: '稍後確認',
-    reviewOnly: '這份功課只供閱讀比較。',
-    privateSave: '作品檔留給自己，下次可在這裏繼續。',
-    pendingHint: '尚有未儲存的內容。離開前請保留最新版本。',
-    typedTask: '以下是舊作的題目，活動畫面維持不變。',
-    outOfStep: '另一個題目',
-    legacyPrompt: '舊作沒有題目。開啟後請核對目前題目。',
-    assignmentNote: '學生頁會固定顯示這一步。投影轉頁不會替學生更改功課。',
-    previewTitle: '列印預覽',
-    printBack: '返回',
-    saveHTML: '下載 HTML',
-    noPrint: '未能開啟列印視窗。請直接下載 PDF。',
-    printHint: '可直接下載圖像版 PDF。如需選取文字，請下載 HTML 或使用系統列印。',
-    systemPrint: '系統列印',
-    savePDF: '下載 PDF',
-    pdfError: '未能建立 PDF。請下載 HTML，以瀏覽器開啟後列印。',
-    moveHere: '轉至本頁',
-    moveHint: '將投影移至本頁，保留步驟、計時及筆畫。',
-    circleTopic: '預設課題 · 圓與直線（弦長）',
-    presetScope: '按目前題號的原始設定派題。自訂數值、筆畫和學生答案會留在本頁。',
-    graphics: '繪圖方式',
-    flat: '另開輕量版',
-    depth: '另開立體版',
-    alternate: '從示例開始，本頁保留。立體效果視裝置的圖像處理能力而定。',
-    flatOn: '正在使用輕量繪圖。學習任務及計算方式維持不變。',
-    chapters: '章節',
-    back: '返回作品目錄',
-    about: '作品資料',
-    native: '顯示原有工具列',
-    nativeOff: '收起原有工具列',
-    home: '活動',
-    common: '課堂工具',
-    actions: '學科操作',
-    undo: '復原',
-    redo: '重做',
-    restart: '另開一次活動',
-    retry: '重新開始',
-    retryBody: '另開一頁由示例開始，本頁的進度會保留至關閉為止。',
-    fresh: '開啟新分頁',
-    cancel: '取消',
-    disabled: '目前沒有可以復原的步驟。',
-    original: '原有工具',
-    files: '檔案',
-    desk: '教學',
-    close: '關閉',
-    return: '返回活動',
-    done: '完成',
-    lang: '切換課堂工具語言至英文',
-    language: 'EN',
-    frameOnly: '課堂工具已切換為繁體中文，原有教材保留原文。',
-    fullLang: '已切換至繁體中文。',
-    room: '教師桌',
-    plan: '教案',
-    send: '派題',
-    review: '看功課',
-    team1: '個人',
-    team2: '二人一組',
-    team3: '小組',
-    length: '課堂時間',
-    minutes: '分鐘',
-    timed: '建議時間',
-    step0: '想一想',
-    step1: '動手做',
-    step2: '說明發現',
-    step: '步驟',
-    next: '下一步',
-    prev: '上一步',
-    board: '投影題目',
-    boardNow: '在本頁投影',
-    second: '另開投影視窗',
-    otherWindow: '投影視窗已開啟。請只分享題目視窗。',
-    focus: '顯示投影視窗',
-    end: '結束投影',
-    hide: '遮蓋題目',
-    reveal: '顯示題目',
-    covered: '已暫停投影',
-    free: '請看老師示範',
-    start: '開始計時',
-    pause: '暫停計時',
-    clearTime: '重新計時',
-    timeEnd: '時間到',
-    pen: '畫筆',
-    rubber: '清除筆畫',
-    hideToolbar: '隱藏工具列',
-    view: '檢視',
-    question: '本節問題',
-    penHint: '在題目上畫線，或點選起點和終點。切換步驟後可返回查看。',
-    presentHint: '投影只顯示預設題目和課堂筆畫。請在返回教學頁前停止分享螢幕。',
-    blocked: '視窗未能開啟。請選「投影題目」在本頁投影。',
-    onPage: '結束後返回本頁活動。',
-    showWork: '示範目前作品',
-    showWorkHint: '這會顯示作品現有內容。請先檢查姓名、相片和答案。',
-    nativeGuide: '原有教學指引',
-    more: '教學提示與資料',
-    expected: '學習成果',
-    check: '課前留意',
-    choose: '指定學生步驟',
-    handout: '另存網頁版任務紙',
-    print: '預覽任務紙與 PDF',
-    assignBody: '學生開啟後會看見所選步驟，然後進入相同的活動示例。',
-    link: '複製題目連結',
-    qr: '學生題目二維碼',
-    noLink: '本機版可另開學生頁試做，或下載任務紙。其他裝置請使用學校入口。',
-    noState: '只分享活動、題號和步驟。學生不會看到這裏的作品或回答。',
-    copied: '已複製題目連結。',
-    selectLink: '請複製已選取的網址。',
-    openTask: '開始活動',
-    safety: '不含作答資料',
-    taskHint: '先完成活動，再按「回答」寫下發現。下載功課 PDF 後，按老師指定的方法交回。',
-    filesTitle: '我的作品與功課',
-    work: '匯出作品',
-    continue: '留給自己，下次繼續',
-    save: '儲存進度',
-    open: '開啟舊作',
-    solo: '交給老師',
-    card: '回答與交功課',
-    cardHint: '看題目，寫下發現，下載功課 PDF。',
-    fileHint: '作品檔可在這裏重新編輯，可能包含私人資料。功課 PDF 只收錄題目和回答。',
-    noFile: '這個活動可下載書面回答。',
-    tip: '本頁不會自動儲存或交功課。',
-    safe: '請勿填寫姓名或個人資料。',
-    a0: '我的回答',
-    a1: '我怎樣試',
-    a2: '我看到的證據',
-    ph0: '我認為……因為……',
-    ph1: '我試過……',
-    ph2: '我看到……',
-    openCard: '開啟之前的回答',
-    downloadCard: '下載功課 PDF',
-    printCard: '預覽',
-    workCard: '請自行將原來的 PDF 交給老師。它不包含相片、錄音或可編輯的作品。',
-    numberedCard: 'Safari 加上編號的副本（如 .dd365card-2）可直接開啟，毋須改名。',
-    nothing: '請先寫下你的回答。',
-    wrong: '請選取本活動下載的功課 PDF 或舊版回答檔。',
-    replace: '取代這一題的回答？',
-    replaceHint: '未儲存的文字將被取代。其他題目和作品不會改變。',
-    confirm: '確認取代',
-    ready: '已建立下載，請檢查下載資料夾。',
-    opened: '已開啟回答。',
-    reviewStudents: '比較學生的回答',
-    unrecordedPrompt: '這份舊作沒有記錄題目。',
-    restoreStepHint: '將開啟以下題目和回答。活動畫面維持不變。',
-    reviewTitle: '比較學生的回答',
-    collect: '開啟學生功課',
-    moreCards: '再加入',
-    how: '學生按「回答」下載功課 PDF，經學校原有渠道交回。可直接閱讀 PDF，或一次選取多份在這裏比較。',
-    accepts: '可讀取本活動的原始功課 PDF 和舊版回答檔，最多 50 份。列印或轉存後的 PDF 只能閱讀。關閉分頁後清除。',
-    loaded: '已讀取',
-    omit: '未能加入',
-    badGroup: '請核對活動和檔案。每次最多 50 份，請使用原始功課 PDF。',
-    clearGroup: '清除這批回應',
-    areYouSure: '從本頁清除全部回應？',
-    stillThere: '原來下載的檔案不會刪除。',
-    clear: '清除',
-    blank: '未填寫',
-    side: '選兩份並排閱讀',
-    response: '回答',
-    prevCard: '上一份',
-    nextCard: '下一份',
-    error: '這個操作暫時未能使用，請查看原有工具。',
-    challenge: '課堂任務紙',
-    demo: '放大示範',
-    stop: '停止',
-    status: '投影中',
-    notice: '資料只在本機處理',
-    guide: '操作說明',
-    shortcuts: '投影時可用左右鍵轉頁、空白鍵計時、P 鍵畫線、Esc 鍵離開。',
-    fileClass: '下載及分享',
-    report: '功課摘要',
-    take: '用此步驟開始',
-    join: '學生預覽',
-    manual: '返回教師桌',
-    nativeTip: '學科工具可在原有工作區使用。',
-    mode: '顯示選項',
-    tag: '課堂',
+    leadIn: "課堂安排",
+    clarify: "學生卡住時",
+    exitCheck: "離堂前",
+    planExtra: "按時長帶領、追問及評估",
+    overlayTrial: "開啟疊圖實驗",
+    notebookName: "我的練習",
+    bookName: "插圖冊",
+    practiceHint: "插圖冊與練習答案分開儲存。請在「我的練習」重開練習檔。",
+    storyName: "紙偶故事",
+    filmName: "剪接室電影",
+    storySeparate: "故事和電影分開儲存。請返回相應的片場開啟作品。",
+    alsoOpen: "還有另一份作品未儲存",
+    lab: "探究",
+    labTitle: "我的探究",
+    lessonPlan: "教師教案",
+    planPrint: "預覽及下載教案",
+    coaching: "帶領方法",
+    checkProject: "請到「下載項目」查看最新的作品檔。若已取消，請重新儲存。",
+    confirmed: "已找到作品檔",
+    stillWorking: "尚未儲存",
+    checked: "已確認保留這個版本。",
+    noAuto: "離開前請儲存進度。下次按「開啟舊作」選取作品檔。",
+    startHere: "開始試驗",
+    typeGame: "遊戲",
+    typeStudio: "創作實驗",
+    typeTool: "學習工具",
+    typeLab: "探究實驗室",
+    again: "稍後確認",
+    previewTitle: "列印預覽",
+    printBack: "返回",
+    saveHTML: "下載 HTML",
+    noPrint: "未能開啟列印視窗。請直接下載 PDF。",
+    printHint: "可直接下載圖像版 PDF。如需選取文字，請下載 HTML 或使用系統列印。",
+    systemPrint: "系統列印",
+    savePDF: "下載 PDF",
+    pdfError: "未能建立 PDF。請下載 HTML，以瀏覽器開啟後列印。",
+    moveHere: "轉至本頁",
+    moveHint: "將投影移至本頁，保留步驟、計時及筆畫。",
+    graphics: "繪圖方式",
+    flat: "另開輕量版",
+    depth: "另開立體版",
+    alternate: "從示例開始，本頁保留。立體效果視裝置的圖像處理能力而定。",
+    flatOn: "正在使用輕量繪圖。學習任務及計算方式維持不變。",
+    chapters: "章節",
+    back: "返回作品目錄",
+    about: "作品資料",
+    common: "課堂工具",
+    actions: "學科操作",
+    undo: "復原",
+    redo: "重做",
+    restart: "另開一次活動",
+    retry: "重新開始",
+    retryBody: "另開一頁由示例開始，本頁的進度會保留至關閉為止。",
+    fresh: "開啟新分頁",
+    files: "檔案",
+    tutorial: "操作教學",
+    planForTeachers: "供老師備課、列印教案及投影示範。",
+    close: "關閉",
+    lang: "切換課堂工具語言至英文",
+    language: "EN",
+    frameOnly: "課堂工具已切換為繁體中文，原有教材保留原文。",
+    room: "教案與示範",
+    team1: "個人",
+    team2: "二人一組",
+    team3: "小組",
+    length: "課堂時間",
+    minutes: "分鐘",
+    step0: "想一想",
+    step1: "動手做",
+    step2: "說明發現",
+    next: "下一步",
+    prev: "上一步",
+    board: "本頁投影",
+    boardNow: "在本頁投影",
+    second: "另開投影視窗",
+    otherWindow: "已在本機開啟投影視窗。",
+    focus: "顯示投影視窗",
+    end: "結束投影",
+    hide: "遮蓋題目",
+    reveal: "顯示題目",
+    covered: "已暫停投影",
+    start: "開始計時",
+    pause: "暫停計時",
+    clearTime: "重新計時",
+    pen: "畫筆",
+    rubber: "清除筆畫",
+    penHint: "在題目上畫線，或點選起點和終點。切換步驟後可返回查看。",
+    presentHint: "可直接投影本頁，或在這部電腦另開視窗示範。",
+    blocked: "未能開啟新視窗。請選「本頁投影」。",
+    showWorkHint: "這會顯示作品現有內容。請先檢查姓名、相片和答案。",
+    nativeGuide: "活動指引",
+    more: "教學提示與資料",
+    expected: "學習成果",
+    check: "課前留意",
+    invalidTask: "未能開啟題目",
+    invalidTaskHelp: "請在本頁選擇另一個練習。",
+    exploreInstead: "自行練習",
+    filesTitle: "我的作品",
+    work: "匯出作品",
+    continue: "留給自己，下次繼續",
+    save: "儲存進度",
+    open: "開啟舊作",
+    fileHint: "要繼續編輯，請保留最新的作品檔。",
+    tip: "離開前請匯出想保留的內容。",
+    ready: "已建立下載，請檢查下載資料夾。",
+    error: "暫時未能執行此操作，請稍後再試。",
+    demo: "放大示範",
+    status: "投影中",
+    shortcuts: "投影時可用左右鍵轉頁、空白鍵計時、P 鍵畫線、Esc 鍵離開。",
+    localHint: "各人在自己的裝置操作。投影只顯示這部裝置的示範。",
+    exploreHint: "按自己的進度試一試，再比較結果。",
   },
   en: {
-    leadIn: 'How to run it',
-    clarify: 'If pupils get stuck',
-    exitCheck: 'Before pupils leave',
-    planExtra: 'Pacing, prompts and assessment',
-    overlayTrial: 'Open overlay experiment',
-    notebookName: 'My practice',
-    bookName: 'Diagram book',
-    practiceHint: 'Save diagram books and practice answers separately. Checking and explanations stay private.',
-    numberScope: 'The task includes these values. Drawings, practice and answers stay private.',
-    customActivity: 'Use the values on this question. Change one variable at a time.',
-    storyName: 'Puppet story',
-    filmName: 'Edited film',
-    storySeparate: 'Save the story and edited film separately. Open each in the studio where you made it.',
-    alsoOpen: 'Another project still needs saving',
-    evidenceFull: 'Shorten your existing evidence to make room.',
-    useReading: 'Include this observation',
-    quick: 'Answer',
-    lab: 'Explore',
-    labTitle: 'My investigation',
-    lessonPlan: 'Teaching plan',
-    planPrint: 'Preview lesson plan',
-    coaching: 'How to lead',
-    tryLocal: 'Try in a student tab',
-    openPrompt: 'Back to question',
-    drafts: 'Unsaved responses',
-    myTask: 'My task',
-    otherStep: 'Change question',
-    optional: 'Optional',
-    moreEvidence: 'Add method and evidence',
-    returnFile: 'Return this PDF through your usual school channel.',
-    checkProject: 'Check Downloads for the latest project. Save again if you cancelled.',
-    checkResponse: 'Find this PDF in Downloads. If you cancelled, try again.',
-    confirmed: 'I found the file',
-    confirmPdf: 'I found the PDF',
-    stillWorking: 'Unsaved',
-    checked: 'This copy is confirmed.',
-    returnNotice: 'Now send the file to your teacher.',
-    noAuto: 'Save before leaving. Use Open project next time.',
-    privateReturn: 'Only this question is downloaded. Other drafts stay in the tab.',
-    startHere: 'Try it',
-    labWrite: 'Record a finding',
-    typeGame: 'Game',
-    typeStudio: 'Creative studio',
-    typeTool: 'Learning tool',
-    typeLab: 'Learning lab',
-    caseLabel: 'Case',
-    answersOnly: 'Project and response are saved separately.',
-    checkEdit: 'The response changed. Download a new copy.',
-    again: 'Later',
-    reviewOnly: 'Review only.',
-    privateSave: 'Keep the project file for your next visit.',
-    pendingHint: 'Save your latest changes before leaving.',
-    typedTask: 'Showing the prompt from a saved response. The activity stays as it was.',
-    outOfStep: 'Different question',
-    legacyPrompt: 'This old file has no question. Verify the current task after opening.',
-    assignmentNote: 'Student tabs keep the assigned step when the board advances.',
-    previewTitle: 'Print preview',
-    printBack: 'Back',
-    saveHTML: 'Save HTML',
-    noPrint: 'Could not open a print dialog. Save the PDF instead.',
-    printHint: 'The PDF is an image. For selectable text, save HTML or use system print.',
-    systemPrint: 'Print',
-    savePDF: 'Save PDF',
-    pdfError: 'Could not create a PDF. Open the saved HTML in a browser to print it.',
-    moveHere: 'Move here',
-    moveHint: 'Move the board here with its step, timer and marks.',
-    circleTopic: 'Preset · Circle and line (chord length)',
-    presetScope: 'Assigns the original case. Custom values, drawing and responses stay here.',
-    graphics: 'Rendering',
-    flat: 'Open a lighter view',
-    depth: 'Open the 3D view',
-    alternate: 'The example opens in a new tab. The current tab stays open. 3D depends on device support.',
-    flatOn: 'The lighter view keeps the same task and calculations.',
-    chapters: 'Chapters',
-    back: 'Back to the collection',
-    about: 'About this activity',
-    native: 'Show original toolbar',
-    nativeOff: 'Hide original toolbar',
-    home: 'Activity',
-    common: 'Class tools',
-    actions: 'Activity controls',
-    undo: 'Undo',
-    redo: 'Redo',
-    restart: 'Open a fresh activity',
-    retry: 'Start over',
-    retryBody: 'A fresh example will open in a new tab. Work in this tab stays here until you close it.',
-    fresh: 'Open in a new tab',
-    cancel: 'Cancel',
-    disabled: 'There is nothing to undo yet.',
-    original: 'Original tools',
-    files: 'Files',
-    desk: 'Teach',
-    close: 'Close',
-    return: 'Back to activity',
-    done: 'Done',
-    lang: 'Switch class tools to Traditional Chinese',
-    language: '繁',
-    frameOnly: 'Class tools are now in English. The lesson retains its original language.',
-    fullLang: 'Switched to English.',
-    room: 'Teacher desk',
-    plan: 'Plan',
-    send: 'Assign',
-    review: 'Review',
-    team1: 'Individual',
-    team2: 'Pairs',
-    team3: 'Groups',
-    length: 'Lesson time',
-    minutes: 'min',
-    timed: 'Suggested time',
-    step0: 'Think',
-    step1: 'Try',
-    step2: 'Explain',
-    step: 'Step',
-    next: 'Next',
-    prev: 'Back',
-    board: 'Present',
-    boardNow: 'Present here',
-    second: 'Open board window',
-    otherWindow: 'Board open. Share only the question window.',
-    focus: 'Show board window',
-    end: 'End presentation',
-    hide: 'Cover',
-    reveal: 'Reveal',
-    covered: 'Screen covered',
-    free: 'Watch the demonstration',
-    start: 'Start timer',
-    pause: 'Pause timer',
-    clearTime: 'Restart timer',
-    timeEnd: 'Time is up',
-    pen: 'Pen',
-    rubber: 'Clear marks',
-    hideToolbar: 'Hide tools',
-    view: 'View',
-    question: 'Lesson question',
-    penHint: 'Draw, or tap two endpoints. Your marks stay with this step.',
-    presentHint: 'The board shows preset prompts and marks only. Stop sharing before you return to the desk.',
-    blocked: 'Window unavailable. Choose Present to use this page.',
-    onPage: 'Return to this activity after presenting.',
-    showWork: 'Show current work',
-    showWorkHint: 'The current work will be visible. Check names, photos and answers first.',
-    nativeGuide: 'Activity guide',
-    more: 'Notes and sources',
-    expected: 'Outcome',
-    check: 'Before class',
-    choose: 'Start at',
-    handout: 'Save HTML sheet',
-    print: 'Preview task sheet',
-    assignBody: 'Students see the chosen prompt, then enter the same example.',
-    link: 'Copy task link',
-    qr: 'Student task QR code',
-    noLink: 'Try a student tab or save a sheet here. Use the school site on other devices.',
-    noState: 'Only the activity, case and step are shared. Work and responses stay private.',
-    copied: 'Link copied.',
-    selectLink: 'Copy the selected address.',
-    openTask: 'Start activity',
-    safety: 'No responses included',
-    taskHint: 'Try the activity, then open Answer. Download your PDF and return it as instructed.',
-    filesTitle: 'My work',
-    work: 'Export work',
-    continue: 'Continue later',
-    save: 'Save progress',
-    open: 'Open project',
-    solo: 'For my teacher',
-    card: 'My response',
-    cardHint: 'Read the question, respond and save a PDF.',
-    fileHint: 'Projects may contain private media. Response PDFs include only the question and your answers.',
-    noFile: 'You can download a written response.',
-    tip: 'No autosave or automatic submission.',
-    safe: 'Leave out names and personal details.',
-    a0: 'My answer',
-    a1: 'What I tried',
-    a2: 'My evidence',
-    ph0: 'I think … because …',
-    ph1: 'I tried …',
-    ph2: 'I observed …',
-    openCard: 'Open a response',
-    downloadCard: 'Download PDF',
-    printCard: 'Preview',
-    workCard: 'Return the original PDF yourself. It contains no project, photos or voice recordings.',
-    numberedCard: 'You can open numbered Safari copies such as .dd365card-2 without renaming them.',
-    nothing: 'Write your answer first.',
-    wrong: 'Choose a response PDF or legacy response from this activity.',
-    replace: 'Replace this answer?',
-    replaceHint: 'Unsaved text for this question will be replaced. Other tasks and projects stay intact.',
-    confirm: 'Replace',
-    ready: 'Download started. Check your Downloads.',
-    opened: 'Response opened.',
-    reviewStudents: 'Compare student responses',
-    unrecordedPrompt: 'The original question was not recorded.',
-    restoreStepHint: 'Open these answers with the following prompt. The activity itself stays in place.',
-    reviewTitle: 'Compare responses',
-    collect: 'Open student work',
-    moreCards: 'Add more',
-    how: 'Pupils download a PDF in Answer and return it through the usual school channel. Read the PDF or select several originals here to compare.',
-    accepts:
-      'Up to 50 original response PDFs or older responses from this activity. Reprinted PDFs are for reading only. Cleared when the tab closes.',
-    loaded: 'Loaded',
-    omit: 'Skipped',
-    badGroup: 'Check activity and original files. Up to 50 responses per session.',
-    clearGroup: 'Clear these cards',
-    areYouSure: 'Remove all responses from this tab?',
-    stillThere: 'Your downloaded files will be untouched.',
-    clear: 'Clear',
-    blank: 'No response',
-    side: 'Choose two to compare',
-    response: 'Response',
-    prevCard: 'Previous card',
-    nextCard: 'Next card',
-    error: 'This action is unavailable. Check the original toolbar.',
-    challenge: 'Task sheet',
-    demo: 'Enlarge activity',
-    stop: 'Stop',
-    status: 'Presenting',
-    notice: 'Processed on this device',
-    guide: 'Controls',
-    shortcuts: 'On the board, use arrows to step, Space for the timer, P to mark and Esc to exit.',
-    fileClass: 'Download and share',
-    report: 'Response summary',
-    take: 'Use this step',
-    join: 'Preview as a student',
-    manual: 'Return to desk',
-    nativeTip: 'Use subject tools on the original stage.',
-    mode: 'Display options',
-    tag: 'Class',
+    leadIn: "How to run it",
+    clarify: "If pupils get stuck",
+    exitCheck: "Before pupils leave",
+    planExtra: "Pacing, prompts and assessment",
+    overlayTrial: "Open overlay experiment",
+    notebookName: "My practice",
+    bookName: "Diagram book",
+    practiceHint: "Save diagrams and practice separately. Reopen practice files in My practice.",
+    storyName: "Puppet story",
+    filmName: "Edited film",
+    storySeparate: "Save the story and edited film separately. Open each in the studio where you made it.",
+    alsoOpen: "Another project still needs saving",
+    lab: "Explore",
+    labTitle: "My investigation",
+    lessonPlan: "Teaching plan",
+    planPrint: "Preview lesson plan",
+    coaching: "How to lead",
+    checkProject: "Check Downloads for the latest project. Save again if you cancelled.",
+    confirmed: "I found the file",
+    stillWorking: "Unsaved",
+    checked: "This copy is confirmed.",
+    noAuto: "Save before leaving. Use Open project next time.",
+    startHere: "Try it",
+    typeGame: "Game",
+    typeStudio: "Creative studio",
+    typeTool: "Learning tool",
+    typeLab: "Learning lab",
+    again: "Later",
+    previewTitle: "Print preview",
+    printBack: "Back",
+    saveHTML: "Save HTML",
+    noPrint: "Could not open a print dialog. Save the PDF instead.",
+    printHint: "The PDF is an image. For selectable text, save HTML or use system print.",
+    systemPrint: "Print",
+    savePDF: "Save PDF",
+    pdfError: "Could not create a PDF. Open the saved HTML in a browser to print it.",
+    moveHere: "Move here",
+    moveHint: "Move the board here with its step, timer and marks.",
+    graphics: "Rendering",
+    flat: "Open a lighter view",
+    depth: "Open the 3D view",
+    alternate: "The example opens in a new tab. The current tab stays open. 3D depends on device support.",
+    flatOn: "The lighter view keeps the same task and calculations.",
+    chapters: "Chapters",
+    back: "Back to the collection",
+    about: "About this activity",
+    common: "Class tools",
+    actions: "Activity controls",
+    undo: "Undo",
+    redo: "Redo",
+    restart: "Open a fresh activity",
+    retry: "Start over",
+    retryBody: "A fresh example will open in a new tab. Work in this tab stays here until you close it.",
+    fresh: "Open in a new tab",
+    files: "Files",
+    tutorial: "Tutorial",
+    planForTeachers: "For teachers to plan, print and present a lesson.",
+    close: "Close",
+    lang: "Switch class tools to Traditional Chinese",
+    language: "繁",
+    frameOnly: "Class tools are now in English. The lesson retains its original language.",
+    room: "Lesson plan and demonstration",
+    team1: "Individual",
+    team2: "Pairs",
+    team3: "Groups",
+    length: "Lesson time",
+    minutes: "min",
+    step0: "Think",
+    step1: "Try",
+    step2: "Explain",
+    next: "Next",
+    prev: "Back",
+    board: "Project here",
+    boardNow: "Present here",
+    second: "New projection window",
+    otherWindow: "The projection window is open on this computer.",
+    focus: "Show board window",
+    end: "End presentation",
+    hide: "Cover",
+    reveal: "Reveal",
+    covered: "Screen covered",
+    start: "Start timer",
+    pause: "Pause timer",
+    clearTime: "Restart timer",
+    pen: "Pen",
+    rubber: "Clear marks",
+    penHint: "Draw, or tap two endpoints. Your marks stay with this step.",
+    presentHint: "Present here or open another window on this computer.",
+    blocked: "The window could not open. Choose Project here.",
+    showWorkHint: "The current work will be visible. Check names, photos and answers first.",
+    nativeGuide: "Activity guide",
+    more: "Notes and sources",
+    expected: "Outcome",
+    check: "Before class",
+    invalidTask: "Question unavailable",
+    invalidTaskHelp: "Choose another exercise here.",
+    exploreInstead: "Practise on my own",
+    filesTitle: "My work",
+    work: "Export work",
+    continue: "Continue later",
+    save: "Save progress",
+    open: "Open project",
+    fileHint: "Keep the latest project file to continue editing.",
+    tip: "Export what you want to keep before leaving.",
+    ready: "Download started. Check your Downloads.",
+    error: "This action is unavailable. Please try again later.",
+    demo: "Enlarge activity",
+    status: "Presenting",
+    shortcuts: "On the board, use arrows to step, Space for the timer, P to mark and Esc to exit.",
+    localHint: "Everyone works on their own device. Projection shows the demonstration on this device.",
+    exploreHint: "Try each step at your own pace and compare the results.",
   },
 }
 import publication from '../lesson/release.json' with { type: 'json' }
@@ -601,7 +376,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '組裝時每人解釋一件材料為何要放在這裏。',
@@ -637,7 +412,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '組裝時每人解釋一件材料為何要放在這裏。',
@@ -673,7 +448,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '組裝時每人解釋一件材料為何要放在這裏。',
@@ -709,7 +484,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '組裝時每人解釋一件材料為何要放在這裏。',
@@ -745,7 +520,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '組裝時每人解釋一件材料為何要放在這裏。',
@@ -781,7 +556,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '組裝時每人解釋一件材料為何要放在這裏。',
@@ -817,7 +592,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '組裝時每人解釋一件材料為何要放在這裏。',
@@ -853,7 +628,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '組裝時每人解釋一件材料為何要放在這裏。',
@@ -889,7 +664,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '組裝時每人解釋一件材料為何要放在這裏。',
@@ -928,7 +703,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '組裝時每人解釋一件材料為何要放在這裏。',
@@ -964,7 +739,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -1000,7 +775,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -1036,7 +811,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -1072,7 +847,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -1108,7 +883,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -1144,7 +919,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -1180,7 +955,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -1216,7 +991,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -1252,7 +1027,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -1288,7 +1063,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -1324,7 +1099,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -1360,7 +1135,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -1396,7 +1171,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -1432,7 +1207,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -1468,7 +1243,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -1543,7 +1318,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -1579,7 +1354,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -1615,7 +1390,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -1654,7 +1429,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -1690,7 +1465,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -1726,7 +1501,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -1762,7 +1537,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -1801,7 +1576,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -1837,7 +1612,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -1873,7 +1648,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -1912,7 +1687,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -1948,7 +1723,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -1984,7 +1759,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -2020,7 +1795,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -2056,7 +1831,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -2092,7 +1867,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -2128,7 +1903,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -2164,7 +1939,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -2200,7 +1975,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -2236,7 +2011,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -2272,7 +2047,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -2308,7 +2083,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -2344,7 +2119,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -2380,7 +2155,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -2416,7 +2191,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -2452,7 +2227,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -2527,7 +2302,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -2563,7 +2338,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -2602,7 +2377,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -2638,7 +2413,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -2674,7 +2449,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -2710,7 +2485,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -2785,7 +2560,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -2821,7 +2596,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -2857,7 +2632,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -2932,7 +2707,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -2968,7 +2743,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -3004,7 +2779,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -3079,7 +2854,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -3115,7 +2890,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -3151,7 +2926,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -3187,7 +2962,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -3223,7 +2998,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -3259,7 +3034,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -3295,7 +3070,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -3331,7 +3106,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -3367,7 +3142,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -3403,7 +3178,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -3439,7 +3214,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -3475,7 +3250,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -3511,7 +3286,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -3550,7 +3325,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -3586,7 +3361,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -3622,7 +3397,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -3658,7 +3433,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -3733,7 +3508,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -3769,7 +3544,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -3805,7 +3580,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -3841,7 +3616,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -3877,7 +3652,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -3913,7 +3688,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -3988,7 +3763,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -4024,7 +3799,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -4060,7 +3835,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -4096,7 +3871,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -4132,7 +3907,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -4168,7 +3943,7 @@ export const dd365Lessons = {
         coach: [
           {
             'zh-HK': '一人預測，一人操作，一人觀察。先指出目標位置。',
-            en: 'Assign a predictor, a builder and an observer. Point to the target.',
+            en: 'Take turns predicting, building and observing. Point to the target.',
           },
           {
             'zh-HK': '先記下一個可見結果。交換角色，只改一項再試。',
@@ -4781,3 +4556,249 @@ export const dd365Files = {
     en: 'Items, projects and groups',
   },
 }
+
+// Only authored interface instructions. The guide stores no form values.
+export const dd365Tutorial = {
+  "zh-HK": {
+    "name": "操作教學",
+    "next": "下一步",
+    "prev": "上一步",
+    "locate": "定位",
+    "locateLabel": "移至提示所指的位置",
+    "finish": "完成",
+    "exit": "退出操作教學",
+    "fold": "收起操作教學",
+    "resume": "繼續教學",
+    "unavailable": [
+      "回到操作畫面",
+      "如果已轉到其他工具，可先返回作品，或按「下一步」繼續。"
+    ],
+    "tips": {
+      "read": [
+        "先看這一關的提示",
+        "看一看要組裝甚麼，再找出圖中還空著的形狀。"
+      ],
+      "piece": [
+        "挑一件材料",
+        "按住一件材料，拖到形狀相同的輪廓才放手。用鍵盤時，選中材料後按 Enter。"
+      ],
+      "place": [
+        "把材料放進輪廓",
+        "放錯了可以再拖一次，留意綠色虛線。用鍵盤選好材料後，再按 Enter 放下。"
+      ],
+      "again": [
+        "看看還差甚麼",
+        "根據提示繼續組裝。星星或圓點會顯示已完成多少部分。"
+      ],
+      "look": [
+        "看看完成的作品",
+        "看看這一關的名稱和完成標記，再按畫面提示操控作品或重新組裝。"
+      ],
+      "choice": [
+        "試用另一種材料",
+        "先想一想哪種材料合用，再按提示將它放到試驗位置。"
+      ],
+      "grab": [
+        "試用長臂夾",
+        "按住藍色手柄夾取紙團，移到碗上。碗邊變綠時放手。"
+      ],
+      "test": [
+        "觀察試驗結果",
+        "留意物件停在哪裏。按上方提示再試一次，每次只改一項。"
+      ],
+      "replay": [
+        "再看一次動作",
+        "輕按組裝好的作品，看看每個部分怎樣一起運作。"
+      ],
+      "won": [
+        "重玩或繼續",
+        "完成後可以再玩一次，亦可選「下一關」。部分機關需要先成功操作。"
+      ],
+      "compare": [
+        "回看試驗",
+        "打開試驗紀錄，看看換材料前後有甚麼不同。關閉後會回到這一關。"
+      ],
+      "map": [
+        "找到其他關卡",
+        "按中間的關卡圖示打開地圖。選一個編號換關，或按「返回遊戲」留在這一關。"
+      ],
+      "gather": [
+        "開啟收集簿",
+        "由這裏收集物件。可用現成圖片，毋須拍照。"
+      ],
+      "invent": [
+        "構思發明",
+        "選一個想製作的物件，把材料配到不同用途。"
+      ],
+      "game": [
+        "回到組裝遊戲",
+        "按這裏返回關卡，試試把材料拖進相同形狀的輪廓。"
+      ],
+      "prompt": [
+        "讀出口令",
+        "先讀口令，想想身邊哪一件物件符合這個條件。"
+      ],
+      "choose": [
+        "加入現成物件",
+        "按「選用現成物件」，挑選圖片後按「放入箱」。"
+      ],
+      "describe": [
+        "介紹一件物件",
+        "按收藏中的圖片，寫下物件名稱、數量和特點。"
+      ],
+      "use": [
+        "帶著材料做發明",
+        "打開任務，選擇想做的物件，再把材料配到發明圖上。"
+      ],
+      "mission": [
+        "看清楚要做甚麼",
+        "先看發明名稱，再看看下面的分支。每個分支代表一個要解決的問題。"
+      ],
+      "parts": [
+        "準備材料",
+        "打開材料箱，選用現成物件。選好後把物件放入箱。"
+      ],
+      "supply": [
+        "選一件材料",
+        "點一下材料箱中的物件，再找一個適合它的分支。"
+      ],
+      "branch": [
+        "連接材料和用途",
+        "在分支按「加入材料」，說明這件物件哪個特點有用。"
+      ],
+      "explain": [
+        "檢查發明圖",
+        "看看提示中還缺哪一部分，或為材料補上使用理由。"
+      ],
+      "show": [
+        "展示發明",
+        "按「展示發明圖」，看看材料怎樣連到每個部分。關閉後繼續。"
+      ],
+      "save": [
+        "保存進度",
+        "按「檔案」再選「儲存進度」。下次選「開啟舊作」便可繼續。"
+      ]
+    }
+  },
+  "en": {
+    "name": "Tutorial",
+    "next": "Next",
+    "prev": "Back",
+    "locate": "Locate",
+    "locateLabel": "Go to the highlighted control",
+    "finish": "Finish",
+    "exit": "Exit tutorial",
+    "fold": "Collapse tutorial",
+    "resume": "Resume",
+    "unavailable": [
+      "Return to the activity",
+      "Go back to the activity to see this control, or choose Next to continue."
+    ],
+    "tips": {
+      "read": [
+        "Read the prompt",
+        "Check what you are building. Look for the empty outlines in the picture."
+      ],
+      "piece": [
+        "Pick a part",
+        "Drag a part onto the matching outline and release it. With a keyboard, focus a part and press Enter."
+      ],
+      "place": [
+        "Fit the outline",
+        "If a part bounces back, look for the green dashed line. After selecting a part with the keyboard, press Enter again to fit it."
+      ],
+      "again": [
+        "Check your progress",
+        "Read the hint and continue fitting parts. Stars or dots show how many pieces are in place."
+      ],
+      "look": [
+        "Inspect the build",
+        "Look at the name and progress marks. Follow the prompt to operate the model or build it again."
+      ],
+      "choice": [
+        "Choose a material",
+        "Predict which material will work, then put it in the test position shown in the activity."
+      ],
+      "grab": [
+        "Operate the grabber",
+        "Hold the blue handle to pick up the paper ball. Move over the bowl and release when its rim turns green."
+      ],
+      "test": [
+        "Observe the result",
+        "Watch where the object stops. Follow the prompt to try again, changing one thing at a time."
+      ],
+      "replay": [
+        "Replay the action",
+        "Tap the finished model and see how the pieces work together."
+      ],
+      "won": [
+        "Replay or continue",
+        "Try the build again or choose the next level. Some machines need a successful trial first."
+      ],
+      "compare": [
+        "Review the trials",
+        "Open the trial record to compare materials. Close it to return to your level."
+      ],
+      "map": [
+        "Find another level",
+        "Open the map between the arrows. Choose a numbered stop, or close the map to keep playing here."
+      ],
+      "gather": [
+        "Open the collection",
+        "Start a collection here. Built-in pictures work without a camera."
+      ],
+      "invent": [
+        "Design an invention",
+        "Choose something to build, then match each material to a purpose."
+      ],
+      "game": [
+        "Return to the game",
+        "Open the assembly game to drag parts onto matching outlines."
+      ],
+      "prompt": [
+        "Read the clue",
+        "Think of something near you that fits the clue."
+      ],
+      "choose": [
+        "Add a sample item",
+        "Open the built-in items, choose a picture, then add it to your box."
+      ],
+      "describe": [
+        "Describe an item",
+        "Choose a picture from your collection. Add a name, quantity and feature."
+      ],
+      "use": [
+        "Use your collection",
+        "Choose a project and match collected items to the parts of your invention."
+      ],
+      "mission": [
+        "Read the brief",
+        "Read the invention name and the branches below it. Each branch represents a need."
+      ],
+      "parts": [
+        "Stock the box",
+        "Choose a sample item and put it in the materials box."
+      ],
+      "supply": [
+        "Pick an item",
+        "Select an item in the box, then find a branch where it will help."
+      ],
+      "branch": [
+        "Connect an item",
+        "Use the add button on a branch. Explain which feature makes this item useful."
+      ],
+      "explain": [
+        "Review the plan",
+        "Check the hint for missing parts or an item that needs an explanation."
+      ],
+      "show": [
+        "Present the invention",
+        "Open the invention diagram and check how the parts connect. Close it to continue."
+      ],
+      "save": [
+        "Keep your progress",
+        "Choose Files and Save progress. Use Open project to continue from the saved file later."
+      ]
+    }
+  }
+} as const

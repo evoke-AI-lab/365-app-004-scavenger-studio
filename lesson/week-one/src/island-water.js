@@ -199,7 +199,10 @@ export function bridgeMotion(level, out) {
       attr('.mSocket', 'd', bridgeOutline(span, bend))
       put('.mCrossTruck', move(x, y) + ` rotate(${tilt}) scale(.79)`)
       put('.mLabWheel', `rotate(${(((x - 74) / (23 * 0.79)) * 180) / Math.PI})`)
-      if (out.wet && t >= contact) {
+      if (out.wet && t < contact) {
+        attr('.mWake', 'opacity', 0)
+        attr('.mSplash', 'opacity', 0)
+      } else if (out.wet) {
         const dt = t - contact
         const width = (span / 2) * Math.sqrt(Math.max(0, 1 - bridgeClearance / bend))
         attr('.mWake', 'opacity', 1)

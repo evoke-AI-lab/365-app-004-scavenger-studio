@@ -1,5 +1,5 @@
 import island from '../art/play/build-island.webp'
-import { $, btn, icon, on } from './dom.js'
+import { $, btn, goTop, icon, on } from './dom.js'
 import { islands } from './island-levels.js'
 import { rounds } from './matching.js'
 import { photo } from './build-art.js'
@@ -117,7 +117,8 @@ export const badges = (n) =>
 export function mapButton(index) {
   return `<button type="button" class="mOpenMap" aria-label="關卡地圖，共 100 關" title="關卡地圖" data-w="mMap" aria-haspopup="dialog">${icon('Map', 22)}<b>第 ${index + 1} 關</b></button>`
 }
-export function showIsland(game, choose, chapter = Math.floor(game.index / 10)) {
+export function showIsland(game, choose, syncAddress) {
+  let chapter = Math.floor(game.index / 10)
   if (document.querySelector('.mIsland[open]')) return
   const d = document.createElement('dialog')
   d.className = 'mIsland'
@@ -199,37 +200,42 @@ export function showIsland(game, choose, chapter = Math.floor(game.index / 10)) 
       draw(chapter + (e.key === 'ArrowLeft' ? -1 : 1), '.mStop.isHere')
     }
   })
-  const link = (code) => {
-    try {
-      history.replaceState(history.state, '', '#' + code)
-    } catch {}
-  }
-  d.addEventListener(
-    'close',
-    () => {
-      d.remove()
-      if (location.hash.toUpperCase() === '#MAP' && !$('.mIsland[open]')) link(rounds[game.index].code)
-    },
-    { once: true }
-  )
+  // The level can change before the dialog's close event is delivered.
+  // Share the board's throttled URL writer so we always use the current level.
+  d.addEventListener('close', () => {
+    d.remove()
+    syncAddress()
+  }, { once: true })
   draw(chapter)
   document.body.append(d)
   const header=document.querySelector('#app > header.mast')
   if(header&&document.querySelector('dd365-desk')){
     // Keep the real DD365 toolbar available on the opening map. Block only
     // the game behind it. A teacher can open Plan or a pupil can open work.
+    // Scrolling to the source footer can move the bar above the viewport.
+    // Restore it before opening the map locks page scrolling.
+    goTop()
     const underneath=$('#mMain')
     underneath.inert=true
     d.classList.add('mWithDesk')
     const resize=()=>d.style.setProperty('--m-bar',Math.max(0,header.getBoundingClientRect().bottom)+'px')
     const observer=new ResizeObserver(resize)
     observer.observe(header)
-    d.addEventListener('close',()=>{observer.disconnect();underneath.inert=false},{once:true})
+    // A rotation can change the safe area above the bar without changing
+    // the bar's own height. The remaining game area changes in either case.
+    observer.observe(underneath)
+    d.addEventListener('close', () => {
+      observer.disconnect()
+      underneath.inert = false
+      // While the board was inert WebKit could not restore focus on its own.
+      if (document.activeElement === document.body)
+        $('.mOpenMap', underneath)?.focus({ preventScroll: true })
+    }, { once: true })
     d.addEventListener('keydown',e=>{if(e.key==='Escape')d.close()})
     d.show()
     resize()
     $('.mStop.isHere',d)?.focus({preventScroll:true})
   }else d.showModal()
-  link('MAP')
+  syncAddress()
   $('.mStop.isHere', d).focus({ preventScroll: true })
 }

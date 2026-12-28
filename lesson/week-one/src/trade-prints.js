@@ -1,7 +1,7 @@
 import publication from '../../release.json' with { type: 'json' }
 import objects from '../art/play/objects.webp'
 import { photoOf, pad, brush, cover, box, fitText, wrap, face } from './local-studio.js'
-import { audit, goods, stock, info } from './market.js'
+import { audit, goods, stock, info, inventionCode } from './market.js'
 import { pngFile, dl } from './dom.js'
 export const kit = []
 const photos = new Map(),
@@ -119,7 +119,7 @@ export async function mapCard(s) {
     g = brush(c)
   box(g, 0, 0, w, h, 0, '#fff7e3')
   dotted(g, 0, 0, w, h)
-  label(g, m.code + '   /   發明圖', 45, 60, 268, 28, forest)
+  label(g, inventionCode(m) + '   /   發明圖', 45, 60, 268, 28, forest)
   box(g, w / 2 - 320, 32, 640, 120, 54, gold, ink, 3)
   label(g, m.name, w / 2, 93, 578, 54, ink, 'center')
   label(
@@ -140,7 +140,9 @@ export async function mapCard(s) {
     arrow(g, mid, 326, w / 2 + (i - (n - 1) / 2) * 97, 232)
     box(g, x, 328, b, 88, 27, forest)
     label(g, r.name || r.hint, mid, 372, b - 33, 36, white, 'center')
-    label(g, '可 以', mid, 460, 200, 26, forest, 'center')
+    arrow(g, mid, 490, mid, 474)
+    label(g, '可 以', mid, 456, 200, 26, forest, 'center')
+    arrow(g, mid, 438, mid, 420)
     if (!r.links.length) {
       box(g, x, 505, b, 251, 20, '#fbf0d7', '#c3b8a0', 2)
       label(g, '還可以用甚麼？', mid, 626, b - 40, 34, brick, 'center')
