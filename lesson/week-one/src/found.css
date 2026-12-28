@@ -2203,3 +2203,1215 @@
     padding: 8px;
   }
 }
+
+/* Keep both rows in reach for a single, uninterrupted drag. */
+/* The classroom bar changes height with the viewport. Let it size its own
+   row so a drag never scrolls the game by the difference in header heights. */
+.found #app:has(> #mMain[data-screen=play]) {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: var(--limit);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.found #app:has(> #mMain[data-screen=play]) > header {
+  padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+}
+#mMain[data-screen=play] {
+  display: grid;
+  grid-row: 2;
+  min-width: 0;
+  min-height: 0;
+}
+.mPlay {
+  --gap: clamp(10px, 1.6vw, 28px);
+  --radius: clamp(16px, 2vw, 30px);
+  --row: min(23dvh, 16vw, 250px);
+  --foot: max(22px, calc(14px + env(safe-area-inset-bottom, 0px)));
+  position: relative;
+  isolation: isolate;
+  background: #fff0c7;
+  display: flex;
+  align-items: center;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  min-width: 0;
+  min-height: 0;
+}
+.mStreet, .mPlay:before {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  pointer-events: none;
+}
+.mPlay:before {
+  content: '';
+  z-index: -1;
+  background: linear-gradient(90deg, #fff1ccf5, #fff1cce8 35%, #fff1cc88 55%, transparent 70%);
+}
+.mTable {
+  width: min(53vw, 840px);
+  margin-inline-start: max(5vw, env(safe-area-inset-left, 0px));
+  padding: 12px 0 var(--foot);
+}
+.mPlayTop, .mRoundNav, .mStars, .mGameTitle, .mPrompt, .mWin {
+  display: flex;
+  align-items: center;
+}
+.mGameTitle {
+  justify-content: space-between;
+  gap: 8px;
+}
+.mPlayTop {
+  gap: 12px;
+}
+.mRoundNav, .w1 .mPlayTop .mSound {
+  background: #fffdf3f5;
+  border-radius: 40px;
+  color: #73432b;
+  box-shadow: 0 2px 0 #af6d3433;
+}
+.w1 .mPlayTop .mSound {
+  position: relative;
+  border: 0;
+  color: var(--w-teal);
+}
+.w1 .mPlayTop .mSound[aria-pressed=false] {
+  color: #754b34;
+}
+.mSound[aria-pressed=false]::after {
+  content: '';
+  position: absolute;
+  width: 28px;
+  height: 3px;
+  transform: rotate(-45deg);
+  background: currentColor;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1.5px #fffdf3;
+}
+.w1 .mPlayTop .wbutton.only {
+  width: clamp(46px, 5vw, 52px);
+  height: clamp(46px, 5vw, 52px);
+  border-radius: 50%;
+}
+.mPlayTop .wicon {
+  width: 23px;
+  height: 23px;
+}
+.mRoundNav b {
+  font-size: clamp(16px, 1.4vw, 24px);
+  padding-inline: 5px;
+}
+.mGameTitle {
+  margin: clamp(10px, 2.8dvh, 40px) 0 4px;
+}
+.mGameTitle h2 {
+  font-size: min(4.7vw, 7.4dvh, 80px);
+  line-height: 1.2;
+  font-weight: 900;
+  color: #104e46;
+  text-shadow: 0 3px #fff9de;
+}
+.mStars {
+  gap: 4px;
+  color: #ad7134;
+  max-width: 49%;
+}
+.mStars span { min-width: 0; }
+.mStars svg {
+  width: min(3.7vw, 6dvh, 60px);
+  max-width: 100%;
+  height: auto;
+  fill: #fff8df;
+  stroke-width: 1.5;
+}
+.mStars .lit svg {
+  fill: #ffcc21;
+  stroke: #b75e05;
+  filter: drop-shadow(0 2px 0 #fff);
+}
+.mPrompt {
+  gap: 8px;
+  color: #643c21;
+  font-size: clamp(18px, 1.85vw, 30px);
+  font-weight: 700;
+  margin-bottom: clamp(10px, 2.6dvh, 32px);
+}
+.mTray {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+  position: relative;
+  touch-action: none;
+}
+.mTray *, .mCarried, .mSettling {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+}
+.mPiece > * {
+  pointer-events: none;
+}
+.mPlay button.mPiece:active:not(:disabled),
+.mPlay button.mBuild:active:not(:disabled) {
+  transform: none;
+}
+.mTray, .mWin {
+  margin-top: clamp(20px, 5dvh, 64px);
+  height: var(--row);
+}
+.mPiece, .mParked {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  height: var(--row);
+  border-radius: var(--radius);
+  position: relative;
+  font-size: clamp(16px, min(1.9vw, 3.2dvh), 30px);
+  line-height: 1.3;
+  padding: 4% 0 6%;
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: #fffaf1;
+  isolation: isolate;
+}
+.mPiece .mSample {
+  height: 100%;
+  width: 92%;
+  min-height: 0;
+  filter: drop-shadow(1px 4px 3px #57310a35);
+}
+.mPiece .mLeft {
+  position: absolute;
+  top: 4%;
+  right: 4%;
+  padding: .15em .46em;
+  min-width: 2em;
+  background: #076a5b;
+  color: white;
+  border: 2px solid #fffaf1;
+  border-radius: 2em;
+  font-size: clamp(15px, min(1.65vw, 2.8dvh), 24px);
+  line-height: 1.15;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.mPiece {
+  cursor: grab;
+  border: 3px solid white;
+  box-shadow: 0 6px #e5ae67, 0 12px 18px #66300b36;
+}
+/* Give each card half the gap on either side. A child can start at the
+   rounded corner or the edge without having to aim for the photo. */
+.mPiece::after {
+  content: '';
+  position: absolute;
+  inset: -8px calc(-.5 * var(--gap) - 3px);
+  touch-action: none;
+}
+.mPiece[aria-pressed=true] {
+  opacity: .42;
+  cursor: grabbing;
+}
+.mParked {
+  display: grid;
+  place-content: center;
+  grid-template-rows: auto;
+  background: #81552615;
+  color: #85562c;
+}
+.mCarried, .mSettling {
+  position: fixed;
+  top: 0;
+  left: 0;
+  aspect-ratio: 1;
+  will-change: transform;
+  pointer-events: none;
+  z-index: 12;
+}
+:is(.mCarried, .mSettling) .mSample {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: .94;
+  filter: drop-shadow(1px 4px 3px #48210561);
+}
+.mCarried.onPart .mSample { opacity: .54; }
+:is(.mCarried, .mSettling) .wicon { display: none; }
+.mCarried.onPart .wicon {
+  display: block;
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: clamp(30px, 3.2vw, 40px);
+  height: clamp(30px, 3.2vw, 40px);
+  padding: 3px;
+  stroke-width: 3.5;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #08765f;
+  color: white;
+  box-shadow: 0 2px 4px #173e3955;
+}
+@media (any-pointer: coarse) {
+  .mCarried.onPart .wicon { top: -20px; right: -16px; }
+}
+.mWin {
+  justify-content: center;
+  gap: var(--gap);
+}
+.w1 .mWin .wbutton {
+  min-height: 46px;
+  font-size: clamp(17px, 2vw, 28px);
+  padding: .7em 1em;
+  border-radius: 2em;
+  box-shadow: 0 4px 0 #173e3955;
+}
+.w1 .mWin .pale {
+  background: #fffdf4;
+}
+.mWin .fill {
+  flex-direction: row-reverse;
+}
+.mPitch [data-w=mPlay] {
+  margin-bottom: 12px;
+}
+@media (max-aspect-ratio: 6/5) {
+  .mPlay {
+    --row: min(21dvh, 36vw, 240px);
+    align-items: flex-end;
+  }
+  .mStreet {
+    height: 62%;
+    object-position: 94% 32%;
+  }
+  .mPlay:before {
+    background: linear-gradient(0deg, #fff0c7 40%, #fff0c7ef 49%, transparent 70%),
+      linear-gradient(90deg, #fff0c7e8 8%, transparent 65%);
+  }
+  .mTable {
+    margin: 0 auto;
+    width: 93%;
+    padding-bottom: max(4dvh, var(--foot));
+  }
+  .mPlayTop {
+    position: absolute;
+    top: 2.2dvh;
+    width: 93%;
+  }
+  .mGameTitle h2 {
+    font-size: min(7.8vw, 5.8dvh);
+  }
+  .mStars svg {
+    width: min(8vw, 5dvh);
+  }
+  .mPrompt {
+    font-size: clamp(16px, 4.5vw, 26px);
+  }
+  .mPiece {
+    font-size: clamp(15px, 4vw, 26px);
+  }
+  .mTray, .mWin {
+    margin-top: 4dvh;
+  }
+}
+@media (max-aspect-ratio: 6/5) and (orientation: portrait) {
+  .mGameTitle { position: relative; }
+  .mGameTitle::before {
+    content: '';
+    position: absolute;
+    inset: -7dvh -3.5vw -12dvh;
+    pointer-events: none;
+    z-index: -1;
+    background: linear-gradient(transparent, #fff0c7ca 36%, #fff0c7e3 65%, transparent);
+  }
+}
+@media (max-width: 370px) {
+  .mPiece { font-size: 14px; }
+  .mWin .wbutton { gap: 4px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The photo stays centred on the exact release point, including on thin parts. */
+  .mCarried .mSample { transition: opacity .07s ease-out; }
+  .mStars .lit:not(:has(~ .lit)) {
+    animation: matchPop .4s ease-out;
+  }
+  @keyframes matchPop {
+    0% { transform: scale(.55); }
+    60% { transform: scale(1.14); }
+  }
+}
+.mDemo {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  /* Move just the hand. A translated tray-sized box can widen the page
+     when the demonstration starts on the rightmost card. */
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  display: grid;
+  place-content: center;
+  transform: var(--from);
+  color: #0b5146;
+  filter: drop-shadow(0 2px 3px #80563866);
+}
+.mDemo:not([style]) { visibility: hidden; }
+.mDemo svg { fill: #fffdf4; width: min(8vw, 8dvh, 38px); max-width: none; height: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .mDemo { animation: showDrag 2.5s .5s 2 both; }
+  @keyframes showDrag {
+    0%, 100% { opacity: 0; }
+    12%, 70% { opacity: 1; }
+    10% { transform: var(--from); }
+    72%, 100% { transform: var(--to); }
+  }
+}
+
+/* Only the corresponding outlines light up, even for paired parts. */
+.mPlay .mBuild {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: min(34dvh, 24vw, 365px);
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: linear-gradient(#fffdf3d9, #fff9dff5);
+  box-shadow: 0 3px 0 #b67a323d;
+  isolation: isolate;
+  cursor: default;
+}
+.mBuild .mTrace,
+.mBuild .mRim {
+  fill: #fffcf0;
+  fill-opacity: .9;
+  stroke: #946333;
+  stroke-width: 4;
+  stroke-dasharray: 9 9;
+}
+.mBuild .mTrace[data-footprint]:not(.chosen),
+.mBuild .mTrace.chosen + .mRim { opacity: 0; }
+.mBuild .mTrace[data-footprint].chosen { fill-opacity: .42; }
+/* Keep overlapping outlines from covering the chosen part's green fill. */
+.mBuild:has(.mTrace.chosen) :is(.mTrace:not(.chosen), .mRim) {
+  fill-opacity: .18;
+  stroke-opacity: .42;
+}
+.mBuild .mTrace.chosen {
+  stroke: #00674f;
+  stroke-width: 6;
+  fill: #afffc1;
+  fill-opacity: 1;
+}
+.mBuild .mTrace.aim {
+  stroke-dasharray: none;
+  fill: #53e8a1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mBuild.hint .mTrace.chosen { animation: mTryHere .62s ease-out 2; }
+  @keyframes mTryHere {
+    50% { stroke-width: 8; fill: #55e59f; }
+  }
+}
+.mBuild > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.mRide svg { width: 100%; height: 100%; }
+.mBuild.working { cursor: pointer; }
+.mCap { transform-origin: 0 0; }
+@media (max-aspect-ratio: 6/5) {
+  .mPlay .mBuild { height: min(29dvh, 41vw); }
+  .mStars { gap: 2px; }
+}
+@media (min-aspect-ratio: 6/5) and (max-width: 1400px) and (min-height: 601px) {
+  .mTable { width: 62vw; margin-inline-start: 4vw; }
+  .mPlay .mBuild { height: min(35dvh, 26vw); }
+  .mTray, .mWin { margin-top: 4dvh; }
+  .mGameTitle { margin-top: 1.6dvh; }
+  .mPrompt { margin-bottom: 1.8dvh; }
+}
+@media (min-aspect-ratio: 6/5) and (min-height: 601px) and (max-height: 760px) {
+  .mPlay { --row: min(21dvh, 18vw); }
+  .mTable { padding-top: 6px; }
+  .mGameTitle { margin-top: 1.4dvh; }
+  .mGameTitle h2 { font-size: min(4.7vw, 6.6dvh); }
+  .mPrompt { margin-bottom: 1.6dvh; font-size: clamp(17px, 3dvh, 22px); }
+  .mTray, .mWin { margin-top: 3dvh; }
+}
+/* In a shallow iPad window let the picture give up a few pixels before
+   pushing the cards into the home indicator or making the page scroll. */
+@media (min-aspect-ratio: 6/5) and (min-height: 601px) {
+  .found #app:has(> #mMain[data-screen=play]) {
+    height: var(--limit);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .mPlay { align-items: stretch; }
+  .mTable {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .mTable > :not(.mBuild) { flex-shrink: 0; }
+  .mPlay .mBuild { min-height: 0; }
+}
+
+/* On a short phone, put three full-width handles beside the toy. The grid
+   uses the space left by the actual toolbar and avoids the home indicator. */
+@media (orientation: landscape) and (max-height: 600px) {
+  .found #app:has(> #mMain[data-screen=play]) {
+    height: var(--limit);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .mPlay {
+    --gap: clamp(8px, 2.8dvh, 16px);
+    align-items: stretch;
+  }
+  .mStreet { height: 100%; opacity: .4; }
+  .mPlay:before {
+    background: linear-gradient(100deg, #fff1ccee 16%, #fff1ccb8 58%, #fff1cc26);
+  }
+  .mTable {
+    margin: 0 auto;
+    padding: 1.8dvh max(3vw, calc(env(safe-area-inset-right, 0px) + 8px))
+      max(15px, calc(env(safe-area-inset-bottom, 0px) + 7px)) max(3vw, calc(env(safe-area-inset-left, 0px) + 8px));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 27%;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    grid-template-areas: 'title nav' 'hint nav' 'scene tray';
+    column-gap: 3vw;
+    width: min(100%, 1120px);
+  }
+  .mPlayTop {
+    grid-area: nav;
+    position: static;
+    align-self: center;
+    justify-self: end;
+    gap: 8px;
+    width: max-content;
+    margin-bottom: 2dvh;
+  }
+  .mGameTitle {
+    grid-area: title;
+    margin: 0;
+    justify-content: flex-start;
+    gap: 14px;
+  }
+  .mGameTitle h2 { font-size: clamp(20px, 6.6dvh, 36px); }
+  .mStars svg { width: clamp(18px, 5.8dvh, 30px); }
+  .mPrompt {
+    grid-area: hint;
+    margin-bottom: 2dvh;
+    font-size: clamp(15px, 4.1dvh, 20px);
+  }
+  .mPlay .mBuild {
+    grid-area: scene;
+    align-self: center;
+    aspect-ratio: 620 / 260;
+    height: auto;
+    max-height: 100%;
+    min-height: 0;
+  }
+  .mTray, .mWin {
+    grid-area: tray;
+    margin-top: 0;
+    height: auto;
+    min-height: 0;
+    align-self: stretch;
+  }
+  .mTray {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+  }
+  .mPiece, .mParked {
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+    border-radius: clamp(12px, 3.5dvh, 20px);
+  }
+  .mPiece {
+    grid-template-columns: 48% 52%;
+    grid-template-rows: minmax(0, 1fr);
+    font-size: clamp(15px, 4.6dvh, 22px);
+    box-shadow: 0 4px #e5ae67, 0 6px 8px #66300b36;
+  }
+  .mPiece b { justify-self: start; }
+  .mPiece .mLeft {
+    top: -6px;
+    right: -5px;
+    font-size: clamp(13px, 3.6dvh, 18px);
+  }
+  .mPiece::after { inset: calc(-.5 * var(--gap) - 3px) -8px; }
+  .mWin { flex-direction: column; gap: 4dvh; }
+  .w1 .mWin .wbutton {
+    min-height: clamp(46px, 14dvh, 58px);
+    width: min(98%, 12em);
+    padding: .4em .6em;
+    font-size: clamp(15px, 4.2dvh, 20px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mBuild .justPlaced { animation: mFit .38s ease-out; }
+  @keyframes mFit {
+    0% { opacity: .45; }
+    45% { filter: drop-shadow(0 0 7px #ffd336) brightness(1.18); }
+    100% { opacity: 1; filter: none; }
+  }
+  .working .mRide { animation: mDeliver 3.6s .32s both; }
+  .working .mCoach { animation: mBounce .36s .32s 10 both; }
+  .working .mCap { animation: mWheel 3.6s .32s both; }
+  @keyframes mDeliver {
+    0% { transform: translateX(0); animation-timing-function: ease-in; }
+    49.99% { transform: translateX(101%); }
+    50% { transform: translateX(-101%); animation-timing-function: ease-out; }
+    100% { transform: translateX(0); }
+  }
+  @keyframes mWheel {
+    0% { transform: rotate(0); animation-timing-function: ease-in; }
+    50% { transform: rotate(var(--wheel-angle)); animation-timing-function: ease-out; }
+    100% { transform: rotate(calc(2 * var(--wheel-angle))); }
+  }
+  @keyframes mBounce {
+    50% { transform: translateY(-3px); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .working .mRide { animation: mNudge .4s both; }
+  @keyframes mNudge { from { transform: translateX(-8px); } }
+}
+
+/* Set a readable still outcome first. The same end state is available when
+   reduced motion is on, and every animated sequence can be played again. */
+.mBuild .mToy {
+  overflow: visible;
+  fill-rule: evenodd;
+}
+.mBuild.working .mCrossing { transform: translateX(500px); }
+.mBuild:not(.working) .mScout { visibility: hidden; }
+.mBuild.working :is(.mParcel, .mParcelShadow) { transform: translateX(65px); }
+.mBuild.working .mBallGate { transform: translateY(-60px); }
+.mBuild:not(.working) .mGoalBurst { visibility: hidden; }
+.mBuild .mCurtain { transform: translateX(-132px); }
+.mBuild .mDrip { transform: translateY(var(--fall)); }
+.mBuild .mRunoff { transform: translateY(48px); }
+.mBuild .mRainfall { opacity: .85; }
+@media (prefers-reduced-motion: reduce) {
+  .mBuild.working .mToy { animation: mReveal .32s both; }
+  @keyframes mReveal { from { opacity: .72; } }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The basket and kitten leave together. */
+  .working .mPicnic { animation: mPicnicTrip 3.7s .33s both; }
+  .working .mPicnicWheel { animation: mWheel 3.7s .33s both; }
+  @keyframes mPicnicTrip {
+    0% { transform: translateX(0); animation-timing-function: ease-in; }
+    49.99% { transform: translateX(var(--trolley-x)); }
+    50% { transform: translateX(calc(-1 * var(--trolley-x))); animation-timing-function: ease-out; }
+    100% { transform: translateX(0); }
+  }
+  @keyframes mSkip {
+    0%, 100% { transform: translateY(0); }
+    47% { transform: translateY(-8px); }
+  }
+  .working .mCrossing { animation: mCross 3.1s .36s ease-in-out both; }
+  .working .mBridgeWheel { animation: mCrossWheel 3.1s .36s ease-in-out both; }
+  @keyframes mCross { from { transform: translateX(0); } to { transform: translateX(500px); } }
+  /* 500 stage units travelled on wheels of radius 44 scaled by .24. */
+  @keyframes mCrossWheel { from { transform: rotate(0); } to { transform: rotate(47.34848rad); } }
+  .working .mRainfall { animation: mShower 3.8s both; }
+  .working .mDrip { animation: mDrip .59s var(--wait) ease-in 5 both; }
+  .working .mRunoff { animation: mRunoff .51s .59s ease-in 6 both; }
+  .working .mSplash { animation: mSplash .51s .94s ease-out 6 both; }
+  .working .mTeddy { transform-origin: 310px 205px; animation: mSway .95s .3s 3 ease-in-out both; }
+  @keyframes mShower { 0%, 100% { opacity: 0; } 8%, 88% { opacity: 1; } }
+  @keyframes mDrip {
+    from { transform: translateY(0); }
+    to { transform: translateY(var(--fall)); }
+  }
+  @keyframes mRunoff {
+    from { transform: translate(0,0); }
+    to { transform: translate(0,80px); }
+  }
+  @keyframes mSplash {
+    0%, 100% { opacity: 0; transform: translateY(9px); }
+    45% { opacity: 1; transform: translateY(-4px); }
+  }
+  @keyframes mSway { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+
+  .working .mParcel {
+    transform-origin: 268px 44px;
+    animation: mCarry 2.7s .28s both;
+  }
+  .working .mParcelShadow { animation: mTableShadow 2.7s .28s both; }
+  @keyframes mTableShadow {
+    0% { transform: translateX(0); }
+    23% { transform: translateX(-30px); opacity: .5; }
+    58% { transform: translateX(40px); opacity: .42; }
+    76% { transform: translateX(69px); opacity: .45; }
+    90%,100% { transform: translateX(65px); opacity: 1; }
+  }
+  .working .mReceiver { animation: mSkip .43s 2.76s 2 both; }
+  @keyframes mCarry {
+    0% { transform: translate(0,0) rotate(0); }
+    23% { transform: translate(-46px,-19px) rotate(-6deg); }
+    58% { transform: translate(54px,-21px) rotate(5deg); }
+    76% { transform: translate(65px,-20px) rotate(-4deg); }
+    90% { transform: translate(65px,1px) rotate(0); }
+    96% { transform: translate(65px,-4px); }
+    100% { transform: translate(65px,0); }
+  }
+
+  .working .mScout { animation: mClimb 1.2s .24s both; }
+  .working .mScope { transform-origin: 349px 48px; animation: mSpot 2.4s 1.25s both; }
+  .working .mBird { animation: mFly 3.8s both; }
+  .working .mFlag { transform-origin: 212px 38px; animation: mFlutter .8s ease-in-out 5 both; }
+  @keyframes mClimb {
+    0% { transform: translateY(96px); }
+    75% { transform: translateY(-5px); }
+    100% { transform: translateY(0); }
+  }
+  @keyframes mSpot {
+    0%, 100% { transform: rotate(0); }
+    30% { transform: rotate(19deg); }
+    68% { transform: rotate(-9deg); }
+  }
+  @keyframes mFly {
+    0% { transform: translate(165px,64px); }
+    40% { transform: translate(18px,42px); }
+    68% { transform: translate(-24px,-11px); }
+    100% { transform: translate(0,0); }
+  }
+  @keyframes mFlutter {
+    0%,100% { transform: skewY(0) scaleX(1); }
+    50% { transform: skewY(-7deg) scaleX(.8); }
+  }
+
+  /* The gate lifts before the ball starts accelerating down the ramp. */
+  .working .mBallGate { animation: mReleaseBall .11s .32s both; }
+  @keyframes mReleaseBall {
+    from { transform: translateY(0); }
+    to { transform: translateY(-60px); }
+  }
+  .working .mGoalBurst { animation: mBurst .64s 3.38s ease-out both; }
+  @keyframes mBurst {
+    from { opacity: 0; transform: translateY(31px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .working .mCurtain { animation: mOpenCurtain .93s .22s ease-in-out both; }
+  .working :is(.mPuppet0, .mPuppet1) { transform-origin: 0 82px; }
+  .working .mPuppet0 { animation: mDance 1.45s 1s 2 both; }
+  .working .mPuppet1 { animation: mDance 1.45s 1.24s reverse 2 both; }
+  @keyframes mOpenCurtain {
+    from { transform: translateX(0); }
+    to { transform: translateX(-132px); }
+  }
+  @keyframes mDance {
+    0%,50%,100% { transform: rotate(0); }
+    28% { transform: rotate(-14deg); }
+    77% { transform: rotate(14deg); }
+  }
+
+  .working .mSailing { animation: mSailAway 4.3s .24s both; }
+  .working .mBob { transform-origin: 310px 185px; animation: mRock 1.1s 4 both; }
+  .working .mSail { transform-origin: 289px 125px; animation: mBreeze 1.1s 4 both; }
+  .working .mWake { animation: mCurrent 1.1s linear 4 both; }
+  @keyframes mSailAway {
+    from { transform: translateX(0); }
+    to { transform: translateX(62px); }
+  }
+  @keyframes mRock {
+    0%,100% { transform: rotate(0) translateY(0); }
+    28% { transform: rotate(2deg) translateY(-7px); }
+    75% { transform: rotate(-2deg) translateY(3px); }
+  }
+  @keyframes mBreeze { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.1); } }
+  @keyframes mCurrent {
+    from { transform: translateX(100px); opacity: 0; }
+    50% { opacity: 1; }
+    to { transform: translateX(-100px); opacity: 0; }
+  }
+
+}
+/* The tongs have a taller workspace for the lift and fall. The handle
+   remains on the screen and can be moved with a single finger. */
+.mPlay .mBuild[data-build=L11] { height: min(42dvh, 34vw, 475px); }
+.mPlay .mBuild[data-grip] {
+  touch-action: none;
+  cursor: grab;
+  -webkit-user-drag: none;
+}
+.mPlay .mBuild:is([data-grip=held], [data-grip=closing]) { cursor: grabbing; }
+.mPlay .mBuild[data-grip=won] { cursor: pointer; }
+.mBuild .mGripAgain {
+  display: none;
+  inset: auto 8% 26% auto;
+  width: auto;
+  height: auto;
+  padding: .6em .9em;
+  border-radius: 2em;
+  font-size: clamp(15px, min(2.1vw, 4.6dvh), 26px);
+  font-weight: 750;
+  color: #fff;
+  background: #096d60;
+  box-shadow: 0 3px #074238;
+  border: 2px solid white;
+  align-items: center;
+  gap: .35em;
+}
+.mPlay [data-grip=won] .mGripAgain { display: flex; }
+@media (max-width: 400px) {
+  /* Leave both jaws visible after a release just inside the rim. */
+  .mBuild .mGripAgain { inset: auto 5% 10% auto; }
+}
+.mTable:not(:has([data-grip=won])) .mPrompt > .wicon:nth-child(2),
+.mTable:has([data-grip=won]) .mPrompt > .wicon:first-child { display: none; }
+.mTable:has([data-grip=won], [data-over]) .mPrompt { color: #006251; }
+.mGuides, .mAimBowl, .mInBowl { display: none; }
+[data-grip=ready] .mGuides,
+[data-grip=ready] .mAimBowl,
+[data-grip=held]:not([data-over]) .mAimBowl,
+[data-grip=won] .mInBowl { display: block; }
+[data-over] .mBowlRim, [data-grip=won] .mBowlRim {
+  stroke: #008667;
+  stroke-width: 8px;
+}
+@media (min-aspect-ratio: 6/5) and (min-height: 601px) {
+  .mPlay .mBuild[data-grip] { height: min(51dvh, 34vw, 495px); }
+  .mBuild[data-grip] + .mWin { margin-top: 2.8dvh; height: auto; }
+}
+@media (max-aspect-ratio: 6/5) {
+  .mPlay .mBuild[data-build=L11] { height: min(35dvh, 60vw); }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .mPlay .mBuild[data-build=L11] { aspect-ratio: 620 / 392; height: auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-grip=ready] .mSqueezeCue { animation: mSqueezeHint .82s ease-in-out 6 alternate; }
+  @keyframes mSqueezeHint { to { transform: scaleX(.89); } }
+}
+
+/* The chapter route is a full-viewport picture book. Both routes use
+   real HTML buttons, so screen readers can browse all ten stops in order. */
+.mOpenMap, .mRating, .mBuildDots, .mCount, .mChapter, .mChapterList, .mMapFooter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mOpenMap {
+  min-height: 44px;
+  gap: 2px;
+  padding: 0 5px;
+  background: transparent;
+  color: #0c6056;
+  border-radius: 24px;
+}
+.mOpenMap:hover { background: #e8f7e8; }
+.mOpenMap b { white-space: nowrap; }
+.mIsland {
+  position: fixed;
+  box-sizing: border-box;
+  padding: 0;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  margin: 0;
+  color: #154d49;
+  overflow: hidden;
+  background: #94cb92;
+  font-family: inherit;
+}
+.mIsland::backdrop { background: #104e46; }
+.mJourney {
+  --size: clamp(54px,min(8vw,12.7dvh),114px);
+  --crest: #085e54;
+  --cream: #fffae6;
+  height: 100%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  background: var(--island) center center / 100% 100% no-repeat;
+}
+.mJourney button, .mIsland select { touch-action: manipulation; cursor: pointer; }
+.mJourney::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--weather,transparent);
+}
+.mJourney[data-chapter="2"] { --weather: linear-gradient(160deg,#fffdd326,transparent 50%,#30cfff36); }
+.mJourney[data-chapter="3"] { --weather: linear-gradient(130deg,#ffb3226b,transparent 75%); }
+.mJourney[data-chapter="4"] { --weather: linear-gradient(#319bde44,transparent 52%,#0098bf70); }
+.mJourney[data-chapter="5"] { --weather: linear-gradient(220deg,#ffe2ab4a,#fff4541f 50%,#be4c1e55); }
+.mJourney[data-chapter="6"] { --weather: linear-gradient(#25576c96,#3daeb23d); }
+.mJourney[data-chapter="7"] { --weather: linear-gradient(145deg,#9d543951,transparent 45%,#ed8e2854); }
+.mJourney[data-chapter="8"] { --weather: linear-gradient(#cbdffd85,transparent 75%); }
+.mJourney[data-chapter="9"] { --weather: linear-gradient(45deg,#84245961,#f9923847 55%,#ffde7b82); }
+.mJourney[data-chapter="10"] {
+  --weather: radial-gradient(ellipse at 45% 55%,#132f5a61,#09245ac9);
+}
+.mJourney[data-chapter="10"]::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 35% 14%,#fffce2 1px,#ffee8955 3px,transparent 7px) 0 0 / 121px 167px,
+    radial-gradient(circle at 74% 65%,#fff6ba 1px,#ffe48533 3px,transparent 6px) 0 0 / 171px 113px;
+}
+.mMapHeader {
+  position: absolute;
+  top: max(2.8dvh,calc(env(safe-area-inset-top,0px) + 8px));
+  left: max(3%,calc(env(safe-area-inset-left,0px) + 10px));
+  right: max(3%,calc(env(safe-area-inset-right,0px) + 10px));
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  z-index: 3;
+}
+.mChapter, .mCount, .mMapFooter, .w1 .mIsland .wbutton.only {
+  background: var(--cream);
+  color: var(--crest);
+  border-radius: 999px;
+  border: 3px solid #fffefa;
+  box-shadow: 0 4px #91512d, 0 7px 15px #45230847;
+}
+.mChapter {
+  position: relative;
+  gap: .5em;
+  white-space: nowrap;
+  font-size: clamp(21px,min(3vw,4.8dvh),46px);
+  padding: .32em .82em;
+  letter-spacing: .03em;
+  border-color: #ffedb9;
+  color: #fffdf0;
+  background: linear-gradient(#128274,#07635b);
+  box-shadow: 0 5px #463b1f,0 8px 16px #412f2244;
+}
+.mChapter strong { font-weight: 880; }
+.mChapter small { font-size: .6em; color: #ffdf87; font-weight: 720; }
+.mChapter select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 18px; }
+.mChapter:focus-within { outline: 4px solid orange; }
+.mCount { padding: .45em .75em; gap: .5em; justify-self: start; font-size: clamp(18px,1.85vw,28px); }
+.mCount span { display: flex; gap: .25em; white-space: nowrap; align-items: center; }
+.mCount span + span { border-left: 2px solid #edd9a8; padding-left: .55em; font-size: .77em; font-weight: 800; }
+.mCount small { font-size: .72em; }
+.mCount span:first-child .wicon { color: #a6561b; fill: #ffbf28; }
+.w1 .mIsland .wbutton.only { height: clamp(44px,6vw,56px); width: clamp(44px,6vw,56px); justify-self: end; }
+.w1 .mIsland .wbutton.only svg { width: 60%; height: 60%; }
+.mTrails, .mRoad { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mTrails { z-index: 1; touch-action: pan-y pinch-zoom; }
+.mRoad { pointer-events: none; filter: drop-shadow(0 2px 0 #65591135); }
+.mRoad.isTall { display: none; }
+.mStop {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%,-50%);
+  display: grid;
+  place-items: center;
+  border: none;
+  padding: 0;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: transparent;
+  font-size: calc(var(--size) * .45);
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+  color: #65401d;
+}
+.mJourney .mStop:active { transform: translate(-50%,-47%); }
+.mToken {
+  position: relative;
+  display: grid;
+  place-content: center;
+  letter-spacing: -.04em;
+  width: 100%;
+  height: 100%;
+  border: max(3px,calc(var(--size)*.055)) solid #fffbed;
+  box-shadow: inset 0 -5px #f2bc6b, inset 0 3px #fffae1, 0 5px #a45726, 0 9px 0 #73401b44, 0 11px 10px #45310548;
+  border-radius: 50%;
+  background: linear-gradient(#fff3c5,#ffd784);
+  padding-bottom: .13em;
+}
+.mStop.isDone .mToken {
+  color: #fff;
+  background: linear-gradient(#1ba98d,#08786e);
+  box-shadow: inset 0 -5px #075653,0 5px #084840,0 10px 13px #06272452;
+}
+.mStop.isHere .mToken, .mStop:hover .mToken {
+  color: white;
+  background: linear-gradient(#ff9353,#de5324);
+  box-shadow: inset 0 -5px #b0391b,0 5px #813512,0 10px 13px #48240552;
+}
+.mMapCat {
+  position: absolute;
+  width: 83%;
+  left: 8%;
+  bottom: 81%;
+  height: auto;
+  filter: drop-shadow(0 1px 2px #5a310638);
+  pointer-events: none;
+}
+.mRating { gap: 2px; }
+.mRating i { display: flex; }
+.mRating .wicon { height: auto; width: clamp(24px,min(4.5vw,6dvh),56px); fill: #fff9e1; color: #b4792d; }
+.mStop .mRating {
+  position: absolute;
+  bottom: -18%;
+  background: #65401f;
+  padding: .06em .14em;
+  border: 2px solid #fff2c1;
+  gap: 0;
+  border-radius: 1em;
+  box-shadow: 0 2px 0 #58310b61;
+}
+.mStop .mRating .wicon { width: calc(var(--size)*.238); fill: #af895c; color: #4e3118; }
+.mRating .lit .wicon { color: #b85b18; fill: #ffcf29; }
+.mStop .mRating .lit .wicon { color: #ffeaa1; }
+.mMapFooter {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px;
+  gap: 9px;
+  bottom: max(3.3dvh,calc(env(safe-area-inset-bottom,0px) + 9px));
+}
+.mChapterList { gap: 2px; }
+.mChapterList button {
+  height: clamp(44px,min(5.8vw,6dvh),57px);
+  width: clamp(44px,min(5.8vw,6dvh),57px);
+  border-radius: 50%;
+  font-weight: 800;
+  color: var(--crest);
+  background: transparent;
+  font-size: clamp(17px,1.6vw,24px);
+}
+.mChapterList .active, .mChapterList button:hover { background: #076e60; color: white; }
+.w1 .mIsland .mMapFooter .wbutton.only { box-shadow: none; border: 0; background: #f5e6be; }
+@media (orientation:portrait) {
+  .mJourney { --size: clamp(48px,min(17.2vw,8.8dvh),108px); background-size: max(135%,80dvh) 100%; }
+  .mRoad.isTall { display: block; }
+  .mRoad.isWide { display: none; }
+  .mStop { left: var(--px); top: var(--py); }
+  .mStop .mMapCat { width: 65%; left: 16%; bottom: 85%; }
+}
+@media (max-width: 680px) {
+  .mChapter { font-size: clamp(17px,4.4vw,24px); padding: 8px 10px; gap: 4px; letter-spacing: 0; }
+  .mChapter .wicon { width: 16px; }
+  .mChapter small { font-size: 12px; }
+  .mCount { font-size: 15px; gap: 2px; padding: 5px 8px; border-radius: 18px; flex-direction: column; }
+  .mCount span + span { border: 0; padding: 0; }
+  .mCount span + span .wicon { width: 14px; height: 14px; }
+  .mCount .wicon { width: 19px; }
+  .mCount small { display: none; }
+  .mMapHeader { grid-template-columns: auto 1fr auto; gap: 6px; justify-items: center; }
+  .mMapFooter { padding: 2px; gap: 3px; }
+  .mChapterList .far { display: none; }
+  .mChapterList button { width: clamp(44px,12vw,53px); height: 44px; padding: 0; font-size: 18px; }
+}
+@media (orientation:landscape) and (max-height: 520px) {
+  .mJourney { --size: clamp(40px,12.3dvh,65px); }
+  .mMapHeader { top: 5px; }
+  .mCount { padding: 4px 10px; }
+  .mCount small { display: none; }
+  .mChapter { font-size: 18px; padding: 6px 11px; }
+  .mMapFooter { padding: 0 3px; bottom: max(5px,env(safe-area-inset-bottom,0px)); }
+  .mMapCat { width: 60%; left: 20%; }
+}
+@media (orientation:portrait) and (max-height:650px) {
+  .mMapHeader { top:max(6px,env(safe-area-inset-top,0px)); }
+  .mMapFooter { bottom:max(6px,env(safe-area-inset-bottom,0px)); }
+  .mTrails { top:4%; height:91%; }
+}
+@media (max-width: 368px) {
+  .mChapter small { display:none; }
+  .mChapter { padding-inline: 9px; }
+}
+
+/* The test bench occupies the same space before and after a material
+   goes in. Its geometry stays fixed while a child pulls and releases. */
+.mBuildDots { gap: clamp(5px,1vw,14px); }
+.mBuildDots i {
+  width: clamp(13px,1.7vw,22px);
+  aspect-ratio: 1;
+  background: #fff6d9;
+  border: 2px solid #aa7734;
+  border-radius: 50%;
+}
+.mBuildDots .filled { background: #0b8165; border-color: #0c725c; }
+.mPlay .mLab {
+  height: min(42dvh,33vw,470px);
+  touch-action: none;
+  -webkit-user-drag: none;
+}
+.mLab[data-phase=aim] { cursor: grab; }
+.mLab[data-aiming] { cursor: grabbing; }
+.mPaperBurst {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+.mPaperBurst i {
+  position: absolute;
+  top: 86%;
+  width: clamp(4px,1vw,10px);
+  height: clamp(9px,1.8vw,18px);
+  border-radius: 2px;
+  box-shadow: 0 1px 1px #54321520;
+}
+.mLab .mTrail { stroke: #3d462699; stroke-width: 2px; }
+.mLab[data-hit] .mTrail { stroke: #fffad5; }
+.mLab .mSocket.mSwap:not(.chosen) { stroke: transparent; fill: transparent; }
+.mLab:is([data-phase=test],[data-phase=won]) .mSocket { display: none; }
+.mLab .mSocket.mSwap.chosen { fill-opacity: .38; }
+.mLab[data-phase=retry] .mSwap:not(.chosen) { stroke: #fffdca; stroke-width: 3px; filter: drop-shadow(0 1px 2px #463207); }
+.mExpedition[data-step=retry] .mPrompt { color: #8f3d17; }
+.mExpedition:is([data-step=won],:has([data-hit])) .mPrompt { color: #006355; }
+.mExpedition[data-step=test] .mPiece { opacity: .57; cursor: default; }
+.mPiece.mCurrent { box-shadow: inset 0 0 0 4px #0d795f, 0 4px #7daa84; }
+.mExpedition .mTray[data-count="1"] { grid-template-columns: 1fr; width: 36%; margin-inline: auto; }
+.mExpedition .mTray[data-count="2"] { grid-template-columns: repeat(2,1fr); width: 75%; margin-inline: auto; }
+.mExpedition .mGameTitle h2 { font-size: clamp(24px,min(4.5vw,5.6dvh),65px); }
+.w1 .mExpedition .mWin .only {
+  width: auto;
+  aspect-ratio: 1;
+  padding: .7em;
+  align-self: center;
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+.w1 .mExpedition .mWin .only .wicon { width: 1.35em; height: 1.35em; }
+.mExpedition .mPrompt { font-size: clamp(16px,min(1.7vw,2.9dvh),26px); }
+@media (min-aspect-ratio:6/5) and (min-height:601px) {
+  .mExpedition { --row: min(20dvh,14vw,202px); }
+  .mExpedition .mTable { width: min(65vw,1070px); margin-inline-start: 4vw; }
+  .mExpedition .mGameTitle { margin-top: 1.7dvh; }
+  .mExpedition :is(.mTray,.mWin) { margin-top: 3dvh; }
+}
+@media (max-aspect-ratio:6/5) {
+  .mPlay .mLab { height: min(38dvh,48vw); }
+  .mExpedition .mPrompt { font-size: clamp(15px,4.3vw,25px); }
+  .mExpedition .mGameTitle h2 { font-size: min(7.4vw,5.3dvh); }
+  .mExpedition .mRating .wicon { width: min(8.5vw,5.7dvh); }
+}
+@media (max-width: 375px) {
+ .mPlay .mOpenMap { padding:0 2px; }
+ .mOpenMap .wicon { width: 19px; }
+ .mExpedition .mPrompt { gap:4px; font-size: 14px; }
+}
+@media (max-width: 480px) and (orientation:portrait) {
+  .w1 .mExpedition .mWin .wbutton { padding: .7em .65em; font-size: clamp(15px,4.55vw,18px); gap:4px; }
+  .mExpedition .mWin { gap: min(2.5vw,10px); }
+}
+@media (orientation:landscape) and (max-height:600px) {
+  .mPlay .mLab { height: auto; aspect-ratio: 2/1; }
+  .mExpedition .mTray:is([data-count="1"],[data-count="2"]) { width:100%; grid-template-columns: 1fr; grid-template-rows:repeat(2,minmax(0,1fr)); }
+  .mExpedition .mTray[data-count="1"] .mPiece { align-self: end; }
+  .mExpedition .mGameTitle h2 { font-size: clamp(18px,5.9dvh,36px); }
+  .mExpedition .mPrompt { font-size: clamp(14px,3.9dvh,20px); }
+  .mPlay .mPlayTop { gap: 5px; }
+  .mPlay .mOpenMap { padding:0; }
+  .mPlay .mRoundNav b { font-size: 14px; }
+  .mExpedition .mWin { gap: min(3dvh,12px); }
+  .w1 .mExpedition .mWin .only { padding: .4em; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .mExpedition[data-step=won] .mRating .lit { animation: matchPop .45s both; }
+  .mExpedition[data-step=won] .mRating .lit:nth-child(2) { animation-delay: .09s; }
+  .mExpedition[data-step=won] .mRating .lit:nth-child(3) { animation-delay: .18s; }
+  .mLab .mGuideArrow { animation: mPullCue 1.54s ease-in-out 5; }
+  @keyframes mPullCue {
+    0%,100% { opacity: .6; }
+    16% { opacity: 1; transform: translate(22px,-14px); }
+    78% { opacity: 1; transform: translate(-24px,15px); }
+  }
+}
+
+/* Three places a child can go, with the map below the shared toolbar. */
+body:has(.mIsland.mWithDesk[open]){overflow:hidden}
+.w1.found .mIsland.mWithDesk{top:var(--m-bar,70px);bottom:auto;height:calc(100dvh - var(--m-bar,70px));z-index:30;outline:0}
+.w1.found .mWithDesk .mJourney{--size:clamp(45px,min(8vw,10dvh),102px)}
+.w1.found .mWithDesk .mMapHeader{top:clamp(8px,1.8dvh,18px)}
+.w1.found .mWithDesk .mMapFooter{bottom:max(1.8dvh,env(safe-area-inset-bottom),9px)}
+.w1.found:has(header[data-dd365-v2]) .mNav :is(.mModes,[data-w=mPlay]){display:none}
+.w1.found:has(header[data-dd365-v2]) .mNav{display:flex;justify-content:flex-end;margin-bottom:8px}
+.w1.found .mPlayTop .mNoteBook{
+ margin-inline-start:auto;min-height:46px;gap:7px;padding:8px 15px;background:#fff2b5;color:#594019;
+ box-shadow:0 3px 0 #bd8247;border-radius:25px;border:2px solid #fffcdf;font-size:clamp(15px,1.55vw,21px);white-space:nowrap
+}
+.w1.found .mPlayTop .mNoteBook:hover{background:#ffe175}
+.w1.found .mCompareRuns{width:min(1000px,96vw);overflow:hidden}
+.w1.found .mCompareRuns .wbody{background:#f5f7f4;color:#14443e}
+.w1.found .mReviewAsk{font-weight:700;font-size:clamp(16px,2vw,20px);line-height:1.45;margin:0 0 14px;color:#0b514a}
+.mPairRuns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mPairRuns[data-sides="1"]{grid-template-columns:minmax(0,520px);justify-content:center}
+.mPairRuns section{background:white;padding:12px;min-width:0;border:1px solid #d4e1da;border-radius:20px;box-shadow:0 2px 4px #1c593906}
+.mRunHead{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.mRunHead>b{background:#0b6960;border-radius:14px;color:white;display:grid;place-items:center;font-size:18px;width:40px;height:40px;flex:none}
+section+section .mRunHead>b{background:#986127}
+.mRunHead select{font:inherit;font-weight:700;font-size:16px;color:#104741;background-color:#f0f6f1;min-width:0;border:0;padding:10px;border-radius:12px;min-height:44px;width:100%}
+.mPairRuns section .mBuild{display:block;position:relative;aspect-ratio:2/1;width:100%;height:auto;isolation:isolate;overflow:hidden;pointer-events:none;opacity:1;border:0;border-radius:12px;padding:0}
+.mPairRuns section .mBuild>.mToy,.mPairRuns section .mBuild>.mSetting{position:absolute;inset:0;width:100%;height:100%}
+.mPairRuns section p{color:#24413c;font-size:16px;line-height:1.6;margin:12px 3px 3px}
+.mRunVerdict{display:inline-block;border-radius:8px;background:#fff0d8;color:#884004;font-size:14px;padding:2px 8px;margin-right:8px}
+.mRunVerdict[data-ok=true]{background:#d6f7df;color:#075d42}
+.mRunTime{display:flex;align-items:center;gap:16px;margin-top:18px;background:white;padding:10px 16px;border-radius:16px}
+.mRunTime input[type=range]{min-width:0;flex:1;accent-color:#0a6a5f;height:44px;touch-action:pan-y}
+.mRunTime output{font-variant-numeric:tabular-nums;font-size:16px;font-weight:700;white-space:nowrap}
+.mReviewHint{color:#4c6b65;font-size:14px;display:flex;align-items:center;gap:8px;margin:13px 2px 4px}
+@media (orientation:portrait){
+ .w1.found .mWithDesk .mJourney{--size:clamp(46px,min(16vw,7.5dvh),99px)}
+ .w1.found .mWithDesk .mTrails{top:6%;height:87%}
+}
+@media (max-width:540px){
+ .w1.found .mPlayTop{gap:6px}
+ .w1.found .mPlayTop .mNoteBook{font-size:14px;padding:6px 10px;min-height:44px}
+ .w1.found .mPlayTop .mNoteBook svg{display:none}
+ .w1.found .mPlayTop .mRoundNav .wbutton.only{width:40px;min-width:40px}
+ .w1.found .mPlayTop .mOpenMap{font-size:14px;gap:4px}
+ .w1.found .mCompareRuns .wbody{padding:12px}
+ .mPairRuns{grid-template-columns:minmax(0,1fr);gap:10px}
+ .mPairRuns section{display:grid;grid-template-columns:1.08fr 1fr;gap:9px;padding:10px;border-radius:13px;align-items:center}
+ .mPairRuns section .mBuild{grid-column:1;grid-row:1/3;aspect-ratio:1.35}
+ .mPairRuns section .mBuild>.mToy{inset:-6% -12%;width:124%;height:112%}
+ .mPairRuns section p{margin:0;font-size:14px}
+ .mRunHead{margin:0;gap:4px}
+ .mRunHead>b{width:23px;height:28px;font-size:14px;border-radius:7px}
+ .mRunHead select{font-size:14px;padding:5px}
+ .mRunTime{padding:7px;gap:7px;margin-top:10px}
+ .mRunTime .wbutton{padding:6px 9px}
+}
+@media(max-width:365px){
+ .w1.found .mPlayTop .mOpenMap svg{display:none}
+ .w1.found .mPlayTop .mNoteBook{font-size:13px;padding:5px}
+ .w1.found .mWithDesk .mChapter small{display:none}
+ .w1.found .mWithDesk .mChapterList button{width:40px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ .w1.found .mWithDesk .mJourney{--size:clamp(37px,10dvh,52px)}
+ .w1.found .mWithDesk .mTrails{top:4%;height:92%}
+ .w1.found .mWithDesk .mMapHeader{top:5px}
+ .w1.found .mWithDesk .mMapFooter{bottom:6px}
+}

@@ -1,4 +1,7 @@
 // icons: ShoppingBasket Backpack Truck Construction Umbrella Package Castle Theater Ship Grab Scan Search Check CircleHelp Speech MessageSquareText Presentation ArrowBigUpDash MousePointerClick CirclePlus Speech PackageOpen TreeDeciduous ArrowRightLeft Boxes HandHeart ListTree Layers2 Boxes Shapes TestTube2 RefreshCw BookImage
+import { newGame, readGame, rounds } from './matching.js'
+import { downloadReceipt } from '../../first-five/src/download-receipt.js'
+import { playBoard } from './match-play.js'
 import cart from '../art/play/cart.webp'
 import { followCode } from './local-studio.js'
 import { $, $$, btn, icon, on, panel, esc, clamp, confirmBox, goTop, tell } from './dom.js'
@@ -11,7 +14,16 @@ import {
   checkPhotos,
   timeline,
 } from './local-studio.js'
-import { kit, imageOf, kitReady, mapCard, objectCard, savePicture, forget, resultNames } from './trade-prints.js'
+import {
+  kit,
+  imageOf,
+  kitReady,
+  mapCard,
+  objectCard,
+  savePicture,
+  forget,
+  resultNames,
+} from './trade-prints.js'
 import {
   missions,
   calls,
@@ -38,13 +50,13 @@ import {
   MAX_PER,
 } from './market.js'
 
-const codeAt = () =>
-  Math.max(
-    0,
-    missions.findIndex((m) => m.code === location.hash.slice(1).toUpperCase()),
-  )
-const loaded = codeAt()
-let mode = loaded ? 'map' : 'home',
+// L12 remains the custom mission's internal work-file ID. Its teacher
+// link is now LAB so L01 to L100 form a continuous route for children.
+const entry=location.hash.slice(1).toUpperCase()
+const loaded=Math.max(0,rounds.findIndex(m=>m.code===entry))
+const inventionCodes=missions.map((m,i)=>i===0?'SHOW':m.code==='L12'?'LAB':'I'+m.code.slice(1))
+const missionIndex=inventionCodes.indexOf(entry)
+let mode = missionIndex>0?'map':missionIndex===0?'easy':'play',
   selection = 0,
   without = 0,
   ready = false,
@@ -52,7 +64,14 @@ let mode = loaded ? 'map' : 'home',
   dragging = null,
   ignoreNext = false,
   pendingFocus = 0
-const project = timeline(basket(loaded), (s, cause) => {
+const fileReceipt=downloadReceipt('project')
+const game = timeline(newGame(loaded), (_, cause) => {
+    fileReceipt.change(game.dirty()||project.dirty())
+    if (cause !== 'saved') render(cause)
+  }),
+  active = () => (mode === 'play' ? game : project),
+  project = timeline(basket(mode === 'map' ? missionIndex : 0), (s, cause) => {
+    fileReceipt.change(game.dirty()||project.dirty())
     if (cause !== 'saved') render()
   }),
   read = project.read
@@ -64,7 +83,12 @@ const picture = (x, c = '') => `<img class="${c}" src="${imageOf(x)}" draggable=
 const field = (k, label, v, n, ph = '', more = false) =>
   `<label class="mField"><span>${label}</span>${more ? `<textarea maxlength="${n}" id="${k}" placeholder="${esc(ph)}">${esc(v)}</textarea>` : `<input id="${k}" autocomplete="off" maxlength="${n}" value="${esc(v)}" placeholder="${esc(ph)}">`}</label>`
 const footName = (e) => e?.closest('dialog')
-const code = () => (mode === 'map' ? info(read()).code : 'L01')
+const code = () => {
+  if ($('.mIsland[open]')) return 'MAP'
+  if(mode==='play')return rounds[game.read().index].code
+  if(mode!=='map')return 'SHOW'
+  return inventionCodes[missions.indexOf(info(read()))]||'LAB'
+}
 function move(where, scroll = true) {
   if (where === 'map' && !read().mission) {
     chooseMission()
@@ -77,15 +101,20 @@ function move(where, scroll = true) {
 }
 $('#app').innerHTML =
   studioHead(
+    btn('mExplore','組裝闖關','Map','ghost')+
+    btn('mShow','介紹物件','Camera','ghost')+
+    btn('mMake','發明圖','Lightbulb','ghost')+
     bar('mUndo', '上一步', 'Undo2', 'ghost', '', 'disabled') +
       bar('mRedo', '下一步', 'Redo2', 'ghost', '', 'disabled') +
       btn('mFile', '檔案', 'FolderOpen', 'ghost'),
   ) + `<main id="mMain" aria-label="收買佬遊戲"><div class="mLoad">正在準備攤位…</div></main>`
 const main = $('#mMain')
+const board = playBoard(main, game)
 function opening(s) {
   return `<section class="mHero">
  <div class="mIllustration"><img src="${cart}" draggable="false" alt="橘貓推着一輛載滿材料的小車上街。"></div>
  <div class="mPitch">
+ ${btn('mPlay', '返回組裝遊戲', 'ArrowLeft', 'pale')}
  <div class="mEye"><i></i> SHOW &amp; TELL <i></i></div>
  <h2>收買<span>佬</span><b>！</b></h2>
  <p>拍下身邊的物件，<br>你能想出多少種用途？</p>
@@ -98,7 +127,7 @@ function opening(s) {
  </section>`
 }
 function menu(s) {
-  return `<div class="mNav">${bar('mHome', '返回攤位', 'ArrowLeft', 'ghost')}
+  return `<div class="mNav">${bar('mPlay', '返回組裝遊戲', 'ArrowLeft', 'ghost')}
  <div class="mModes">${[
    ['mGather', '收集簿', 'ShoppingBasket'],
    ['mMissions', '發明圖', 'Lightbulb'],
@@ -208,19 +237,26 @@ function diagram(s) {
  ${btn('mTest', '實物測試', 'TestTube2', 'ghost')}${btn('mExplain', '介紹發明', 'Speech', 'ghost', '', '' + (m.roles.some((r) => r.links.length) ? '' : 'disabled'))}</div>
  </div></div>`
 }
-function render() {
+function render(cause) {
   if (!ready) return
   const s = read()
   if (mode === 'map' && !s.mission) mode = 'easy'
   if (!selected()) selection = 0
   if (!stock(s, without)) without = 0
   main.dataset.screen = mode
-  main.innerHTML =
-    mode === 'home'
-      ? opening(s)
-      : `<div class="mScene">${menu(s)}${mode === 'map' ? diagram(s) : collection(s)}</div>`
-  $('[data-w=mUndo]').disabled = !project.back()
-  $('[data-w=mRedo]').disabled = !project.forward()
+  for(const [k,active] of [['mExplore',mode==='play'],['mShow',mode==='easy'||mode==='home'],['mMake',mode==='map']]){
+    $('[data-w='+k+']').setAttribute('aria-pressed',String(active))
+  }
+  if (mode === 'play') board.render(cause)
+  else {
+    board.reset()
+    main.innerHTML =
+      mode === 'home'
+        ? opening(s)
+        : `<div class="mScene">${menu(s)}${mode === 'map' ? diagram(s) : collection(s)}</div>`
+  }
+  $('[data-w=mUndo]').disabled = !active().back()
+  $('[data-w=mRedo]').disabled = !active().forward()
   if (code() !== lastScene) {
     lastScene = code()
     try {
@@ -659,7 +695,8 @@ function relation(id, item) {
     x = stock(s, item),
     old = r?.links.find((l) => l.item === item)
   if (!x || !r) return
-  if (r.links.length >= MAX_PER && !old) return tell('每個部分最多可連接四件材料。按已連接的材料即可移除連線。')
+  if (r.links.length >= MAX_PER && !old)
+    return tell('每個部分最多可連接四件材料。按已連接的材料即可移除連線。')
   if (without === item) {
     without = 0
     render()
@@ -835,7 +872,8 @@ function physical() {
       },
       mConfirmTest: () => {
         proof.note = $('#mTrial', d).value.trim()
-        if (proof.status && !proof.note && !proof.photo) return tell('寫一句話或加入一張相片，讓同學了解試做結果。')
+        if (proof.status && !proof.note && !proof.photo)
+          return tell('寫一句話或加入一張相片，讓同學了解試做結果。')
         if (proof.status === 1 && !a.ready) return
         d.close()
         selection = without = 0
@@ -878,24 +916,30 @@ async function printable() {
 }
 
 function save() {
-  if (writeProject(read(), '收買佬')) {
-    project.saved()
-    tell('工作檔已備妥，內含材料箱和錄音。請妥善保管。')
+  const data = { ...read(), matching: game.read(), playing: mode === 'play', activity:mode }
+  if (writeProject(data, '收買佬')) {
+    if(game.dirty()||project.dirty())fileReceipt.request(()=>{game.saved();project.saved()})
+    else tell('請在「下載項目」查看作品檔。')
   }
 }
 function files() {
   const d = panel(
-    '收集簿和發明圖',
+    '組裝遊戲和教師專區',
     `<div class="mFileGrid">
  ${btn('mSave', '下載工作檔', 'Save', 'fill') + btn('mOpen', '開啟工作檔', 'FolderOpen') + btn('mAddTeam', '加入另一組的物件', 'Users') + btn('mWipe', '清空攤位', 'Trash2', 'ghost')}</div>
- <p class="wminor">作品只在本頁處理，不會自動儲存。如要稍後繼續，請先下載 JSON 工作檔。檔案包含相片、文字和錄音，請勿上載至公開網站。</p>
+ <p class="wminor">離開前請儲存進度。作品檔包括組裝進度，也可能包含相片、文字和錄音，請自行保管。</p>
  <p class="wminor">合組時，可以從另一組的工作檔選取物件，加入自己的材料箱。只會匯入物件相片、名稱和數量。</p>`,
     'mMini',
   )
   const check = async (v, media) => {
     const s = parseBasket(v, media)
     await checkPhotos([...s.items.map((x) => x.photo), s.mission?.proof.photo])
-    return s
+    return {
+      studio: s,
+      gameState: v.matching ? readGame(v.matching) : newGame(),
+      playing: v.playing === true,
+      activity:v.activity==='easy'?'easy':'',
+    }
   }
   on(
     {
@@ -904,17 +948,19 @@ function files() {
         save()
       },
       mOpen: () =>
-        readProject(check, async (s) => {
-          if (!(await project.mayLeave())) return
+        readProject(check, async ({ studio: s, gameState, playing, activity }) => {
+          if (!(await (project.dirty() ? project : game).mayLeave())) return
           forget()
-          mode = s.mission ? 'map' : 'easy'
+          $('.mIsland[open]')?.close()
+          mode = playing ? 'play' : activity || (s.mission ? 'map' : 'easy')
           selection = without = 0
           project.reset(s)
+          game.reset(gameState)
           d.close()
           goTop()
         }),
       mAddTeam: () =>
-        readProject(check, (s) => {
+        readProject(check, ({ studio: s }) => {
           if (!s.items.length) return tell('這份工作檔還沒有物件。')
           const chosen = new Set()
           const a = panel(
@@ -939,7 +985,7 @@ function files() {
                   const { photo, name, sample, count } = stock(s, id)
                   next = { ...next, items: [...next.items, newItem(next, { photo, name, sample, count })] }
                 }
-                if (mode === 'home') mode = 'easy'
+                if (mode === 'home' || mode === 'play') mode = 'easy'
                 d.close()
                 a.close()
                 project.commit(next)
@@ -950,10 +996,15 @@ function files() {
         }),
       mWipe: async () => {
         if (
-          await confirmBox('清空攤位？', '將移除這次的物件、相片、錄音和發明圖。已下載的工作檔會保留。', '清空')
+          await confirmBox(
+            '清空攤位？',
+            '將移除組裝進度、物件、相片、錄音和發明圖。已下載的工作檔會保留。',
+            '清空',
+          )
         ) {
           forget()
-          mode = 'home'
+          mode = 'play'
+          game.reset(newGame())
           selection = without = 0
           d.close()
           project.reset(basket())
@@ -1006,8 +1057,15 @@ function quick() {
   )
 }
 on({
+  mExplore:()=>{if(mode!=='play')move('play');board.openMap()},
+  mShow:()=>{$('.mIsland[open]')?.close();move('easy')},
+  mMake:()=>{$('.mIsland[open]')?.close();move('map')},
   mTitle: renameTask,
-  mHome: () => move('home'),
+  mPlay: () => move('play'),
+  mStudio: (_, button) => {
+    button.closest('dialog')?.close()
+    move('home')
+  },
   mGather: () => move('easy'),
   mMissions: () => move('map'),
   mSwitch: chooseMission,
@@ -1021,11 +1079,11 @@ on({
   mQuick: quick,
   mUndo: () => {
     selection = without = 0
-    project.go()
+    active().go()
   },
   mRedo: () => {
     selection = without = 0
-    project.go(true)
+    active().go(true)
   },
   mPick: (v) => {
     if (ignoreNext) {
@@ -1102,7 +1160,7 @@ window.addEventListener('keydown', (e) => {
     if (e.key.toLowerCase() === 'z') {
       e.preventDefault()
       selection = without = 0
-      project.go(e.shiftKey)
+      active().go(e.shiftKey)
     }
   }
   if (e.key === 'Escape' && (selection || without)) {
@@ -1111,21 +1169,38 @@ window.addEventListener('keydown', (e) => {
   }
 })
 export function extend() {
+  // A link selected with the chapter map open should still reach the
+  // requested level. Leave work-file and teacher dialogs undisturbed.
+  window.addEventListener('hashchange', () => {
+    const key = location.hash.slice(1).toUpperCase()
+    if (inventionCodes.includes(key) || rounds.some((r) => r.code === key)) $('.mIsland[open]')?.close()
+  })
   followCode(
-    missions.map((m) => m.code),
+    [...rounds.map((m) => m.code),...inventionCodes,'MAP'],
     code,
     async (i) => {
-      if (!(await project.mayLeave())) return
-      forget()
+      if(i===rounds.length+inventionCodes.length) {
+        if(mode!=='play')move('play')
+        board.openMap()
+      } else if(i===rounds.length){
+        move('easy')
+      } else if (rounds[i]) {
+        mode = 'play'
+        game.commit({ ...game.read(), index: i })
+      } else {
+        if (!(await project.mayLeave())) return
+        forget()
+        mode = 'map'
+        project.reset(basket(i-rounds.length))
+      }
       selection = without = 0
-      mode = i ? 'map' : 'home'
-      project.reset(basket(i))
       goTop()
     },
   )
   kitReady.then(() => {
     ready = true
     render()
+    if((!entry||entry==='MAP')&&!/^[123]$/.test(new URLSearchParams(location.search).get('ddstep')))board.openMap()
     document.body.dataset.ready = 'yes'
   })
   return {
