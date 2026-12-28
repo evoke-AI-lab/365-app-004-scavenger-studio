@@ -140,9 +140,9 @@ export function bounceMotion(level, out) {
       const press = 7 * Math.max(0, 1 - Math.abs(t - start) / 0.055)
       put('.mDropBall', move(360, 256 - height * 0.77 + press))
       put('.mBouncePad', `translate(0 320) scale(1 ${1 - press / 38}) translate(0 -320)`)
+      attr('.mHighMark', 'opacity', t >= peak ? 1 : 0)
       if (t >= peak) {
         put('.mHighMark', move(0, 256 - out.height * 0.77))
-        attr('.mHighMark', 'opacity', 1)
         attr('.mHighMark path:last-child', 'stroke', out.ok ? '#087253' : '#ba4d23')
       }
     },

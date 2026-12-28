@@ -87,7 +87,7 @@ function celebrate(scene) {
   Promise.allSettled(burst.getAnimations({ subtree: true }).map((a) => a.finished)).then(() => burst.remove())
 }
 
-export function playBoard(main, game) {
+export function playBoard(main, game, syncAddress) {
   // Mount the atlases once, including across replays and undo/redo.
   main.insertAdjacentHTML('beforebegin', sheets)
   const sounds = buildSounds()
@@ -97,13 +97,14 @@ export function playBoard(main, game) {
     transition,
     scoringGrip = false,
     picked,
+    priorPrompt,
     suppressClick = false
   const change = (index, replay = false) => {
     game.commit(changeLevel(game.read(), index, replay))
   }
   function openMap() {
     suspend()
-    showIsland(game.read(), (i) => change(i))
+    showIsland(game.read(), (i) => change(i), syncAddress)
   }
   function navigation(index) {
     const notes=game.read().notes[index]
@@ -198,10 +199,11 @@ export function playBoard(main, game) {
       } else if (left) {
         $('.mLeft', piece).textContent = '×' + left
         piece.setAttribute('aria-description', describe(part, left))
-        $('.mPrompt span', main).textContent = more(part, left)
+        message(more(part, left))
         highlightPart(part.id)
       } else {
         piece.outerHTML = parked
+        message(round.instruction)
       }
       sounds.play(part.id, done ? round.code : null)
       return
@@ -267,11 +269,6 @@ export function playBoard(main, game) {
       </div>
     </section>`
     const scene = $('.mBuild', main)
-    const note = (text) => {
-      const el = $('.mPrompt span', main)
-      if (el.textContent !== text) el.textContent = text
-      if (scene.getAttribute('aria-label') !== text) scene.setAttribute('aria-label', text)
-    }
     if (demo) requestAnimationFrame(showExample)
     if (event?.id != null) sounds.play(event.id)
     if (event?.key) $('[data-site="' + event.key + '"]', scene)?.classList.add('justPlaced')
@@ -281,7 +278,7 @@ export function playBoard(main, game) {
       level,
       run,
       scene,
-      note,
+      message,
       sounds,
       reduced(),
       (pull) => {
@@ -299,7 +296,8 @@ export function playBoard(main, game) {
           $('.mWin .fill', main)?.focus({ preventScroll: true })
         } else if (level.flight) $('.mLab', main)?.focus({ preventScroll: true })
         else $('.mPiece', main)?.focus({ preventScroll: true })
-      }
+      },
+      event?.keyboard
     )
   }
   function showExample() {
@@ -314,6 +312,14 @@ export function playBoard(main, game) {
     hand.style.setProperty('--to', offset(center(outline)))
   }
 
+  // The drop target receives keyboard focus. Its name must describe the
+  // current action, including when replacing a failed material.
+  function message(text) {
+    const el = $('.mPrompt span', main)
+    const scene = $('.mBuild', main)
+    if (el && el.textContent !== text) el.textContent = text
+    if (scene && scene.getAttribute('aria-label') !== text) scene.setAttribute('aria-label', text)
+  }
   function cancel() {
     if (drag) {
       const active = drag
@@ -323,10 +329,9 @@ export function playBoard(main, game) {
       active.ghost?.remove()
       if (active.el.hasPointerCapture(active.pointer)) active.el.releasePointerCapture(active.pointer)
     }
-    const message = $('.mPrompt span', main)
-    if (picked != null && message)
-      message.textContent = $('.mLab', main)?.getAttribute('aria-label') || rounds[game.read().index].instruction
+    if (picked != null && priorPrompt) message(priorPrompt)
     picked = null
+    priorPrompt = null
     for (const el of $$('.mPlay .aim, .mPlay .hint, .mTrace.chosen', main))
       el.classList.remove('aim', 'hint', 'chosen')
     for (const el of $$('.mPiece[aria-pressed=true]', main)) el.setAttribute('aria-pressed', 'false')
@@ -347,14 +352,16 @@ export function playBoard(main, game) {
   function highlightPart(id) {
     for (const part of $$(traceFor(id), main)) part.classList.add('chosen')
   }
-  function pick(el) {
+  function pick(el, keyboard = false) {
     cancel()
     $('.mDemo', main)?.remove()
     $('.mSettling', main)?.remove()
     picked = +el.dataset.piece
     el.setAttribute('aria-pressed', 'true')
     highlightPart(picked)
-    $('.mPrompt span', main).textContent = '把' + el.getAttribute('aria-label') + '拖到綠色虛線內。'
+    priorPrompt = $('.mPrompt span', main).textContent
+    const name = el.getAttribute('aria-label')
+    message(keyboard ? '已拿起' + name + '，按空白鍵放下。' : '把' + name + '拖到綠色虛線內。')
     sounds.unlock()
   }
   function drop(target, keyboard = false) {
@@ -369,7 +376,7 @@ export function playBoard(main, game) {
       : current
     cancel()
     if (result !== current) {
-      if (level.kind) transition = { state: result, id, key: target.dataset.site, test: choice && !level.flight }
+      if (level.kind) transition = { state: result, id, keyboard, key: target.dataset.site, test: choice && !level.flight }
       game.commit(result)
       if (keyboard && !(level.kind && choice))
         ($('[data-piece="' + id + '"]', main) || $('.mPiece, .working[data-build=L11], .mWin .fill', main))?.focus({
@@ -378,7 +385,7 @@ export function playBoard(main, game) {
     } else {
       $('[data-build]', main).classList.add('hint')
       highlightPart(id)
-      $('.mPrompt span', main).textContent = '再試一次，找找綠色虛線。'
+      message('再試一次，找找綠色虛線。')
       if (keyboard) $('[data-piece="' + id + '"]', main)?.focus({ preventScroll: true })
     }
   }
@@ -585,12 +592,16 @@ export function playBoard(main, game) {
     const el = e.target.closest('[data-piece]'),
       slot = e.target.closest('[data-build]')
     if (el) {
-      pick(el)
+      pick(el, true)
       $('[data-build]', main).focus({ preventScroll: true })
     } else if (slot && picked != null) drop($(traceFor(picked), slot), true)
   })
   main.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') cancel()
+    if (e.key === 'Escape') {
+      const origin = !drag && picked != null && $('[data-piece="' + picked + '"]', main)
+      cancel()
+      if (origin) origin.focus({ preventScroll: true })
+    }
   })
   return { render, reset, openMap }
 }

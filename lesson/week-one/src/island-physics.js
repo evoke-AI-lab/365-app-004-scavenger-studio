@@ -85,7 +85,8 @@ export const ammo = {
   1: { radius: 16, speed: 5.8, mass: 0.57, drag: 0.25, drift: 1 },
   16: { radius: 19, speed: 6.05, mass: 0.2, drag: 1.15, drift: 1.7 },
 }
-export const clampPull = ([back, down]) => [limit(back, 0, 113), limit(down, -28, 83)]
+const maxBack = 113, maxDown = 83
+export const clampPull = ([back, down]) => [limit(back, 0, maxBack), limit(down, -28, maxDown)]
 export function field(level) {
   const { x, height, width, kind } = level
   const base = sling.ground - height
@@ -96,6 +97,7 @@ export function field(level) {
     top: base - (kind === 'catch' ? 68 : kind === 'domino' ? 84 : 118),
   }
 }
+export const tileSpacing = 40
 export const hurdleWidth = 24
 export const flightGravity = 740
 
@@ -137,6 +139,12 @@ export function forecast(level, id, pull) {
   const { base, wall, top, edge } = field(level)
   const { radius: r, speed, mass, drag, drift } = ammo[id]
   const [dx, dy] = clampPull(pull)
+  const targetBack = x + (kind === 'domino' ? 13 : 58)
+  // When the band is already stretched, suggest an available move.
+  const full = dx === maxBack && dy === maxDown
+  const atLimit = id !== 13 && level.choices?.includes(13) ? '拉盡了，換小球試試。' : '拉盡了，試試換個角度。'
+  const short = full ? atLimit : dx === maxBack ? '還差一點，再向下拉。'
+    : dy === maxDown ? '還差一點，再向左拉。' : '還差一點，向左下多拉一點。'
   const start = dx * speed
   const up = dy * speed
   const steady = (wind * drift) / drag
@@ -162,7 +170,7 @@ export function forecast(level, id, pull) {
     const point = { x: px, y: py }
     points.push(point)
     if (Math.abs(px - wall) <= hurdleWidth / 2 + r) {
-      if (barrier && py + r >= sling.ground - barrier) return result('wall', '碰到矮牆，手指再向下拉。', vx, vy)
+      if (barrier && py + r >= sling.ground - barrier) return result('wall', dy === maxDown ? '碰到矮牆，向右移一點。' : '碰到矮牆，再向下拉。', vx, vy)
       if (roof && py - r <= roof) return result('roof', '碰到上方，試試飛低一點。', vx, vy)
     }
     if (kind === 'catch') {
@@ -172,20 +180,35 @@ export function forecast(level, id, pull) {
         return result('target', '', vx, vy)
       }
       if (py + r >= top && py - r < base && Math.abs(offset - width / 2) <= r + 3)
-        return result('edge', px < x ? '碰到杯邊，再拉遠一點。' : '飛得太遠，拉近一點。', vx, vy)
-    } else if (px + r >= x && px - r < x + (kind === 'domino' ? 13 : 58) && py + r >= top && py - r <= base) {
-      if (strong && mass * Math.hypot(vx, vy) < 220) return result('soft', '推力不夠，試試較重的小球。', vx, vy)
+        return result('edge', px < x ? (full ? atLimit : '碰到杯邊，再拉遠一點。') : '飛得太遠，拉近一點。', vx, vy)
+    } else if (px + r >= x && py + r >= top && py - r <= base) {
       // Only the horizontal impulse contributes to the turning moment
-      // about a reinforced target's foot. Aim higher for more leverage.
+      // about a reinforced target's foot. A hit farther along the row
+      // can topple the remaining tiles but cannot clear the whole row.
       const arm = limit((base - py) / (base - top), 0, 1)
-      if (strong && mass * vx * arm < 90) return result('soft', '碰得太低，試試瞄準上方。', vx, vy)
-      return result('target', '', vx, vy)
+      const weak = strong && mass * Math.hypot(vx, vy) < 220
+      const low = strong && mass * vx * arm < 90
+      if (px - r < targetBack) {
+        if (weak) return result('soft', '推力不夠，試試較重的小球。', vx, vy)
+        if (low) return result('soft', '碰得太低，試試瞄準上方。', vx, vy)
+        return result('target', '', vx, vy)
+      }
+      if (kind === 'domino') {
+        const tile = 1 + Math.floor((px - r - targetBack) / tileSpacing)
+        if (tile < level.count && px + r >= x + tile * tileSpacing)
+          return { ...result('later', '飛過第一塊了，向上移一點。', vx, vy), tile, tips: !weak && !low }
+      }
     }
     const onShelf = px + r >= edge && px - r <= (kind === 'catch' ? x + width / 2 : 730)
-    if (onShelf && py + r >= base && level.height > 0) return result('shelf', '碰到台邊，試試飛高一點。', vx, vy)
+    if (onShelf && py + r >= base && level.height > 0) {
+      // A shot that cleared the whole target landed on the platform behind it.
+      if (kind !== 'catch' && px - r >= targetBack)
+        return result('shelf', '飛過目標了，向上移一點。', vx, vy)
+      return result('shelf', full ? atLimit : '碰到台邊，試試飛高一點。', vx, vy)
+    }
     if (py + r >= sling.ground || px - r > 720 || px + r < 0) {
       point.y = Math.min(py, sling.ground - r)
-      return result('ground', px < x ? '還差一點，向左下多拉一點。' : '飛過了，輕輕拉。', vx, vy)
+      return result('ground', px < x ? short : '飛過了，輕輕拉。', vx, vy)
     }
     previousY = py
   }

@@ -25,6 +25,7 @@ import {
   forecast,
   flightGravity,
   hurdleWidth,
+  tileSpacing,
 } from './island-physics.js'
 
 const pct = (t) => limit(t, 0, 1)
@@ -75,7 +76,7 @@ function destination(ctx) {
         glow +
         repeat(
           count,
-          (i) => `<g transform="${move(x + 13 + i * 40, base)}">
+          (i) => `<g transform="${move(x + 13 + i * tileSpacing, base)}">
       <g class="mTile${i}">
         ${stick(-17, -86, 19, 88)}
         ${box(-13, -84, 13, 84, tones[i % tones.length])}${line(-9, -78, -9, -5, '#ffffff70', 2)}
@@ -161,13 +162,15 @@ export function launchMotion(level, run, result) {
   const last = points.at(-1)
   const start = 0.116
   const hit = start + seconds
-  const chain = level.kind === 'domino' && ok
-  const duration = hit + (chain ? 0.128 * level.count + 0.55 : ok && level.kind === 'cups' ? 1.03 : 0.75)
+  const first = result.tile ?? 0
+  const chain = level.kind === 'domino' && (ok || result.tips)
+  const remaining = level.count - first
+  const duration = hit + (chain ? 0.128 * remaining + 0.55 : ok && level.kind === 'cups' ? 1.03 : 0.75)
   const cues = [
     [0, 'releaseBand'],
-    [hit, ok ? (chain ? 5 : 9) : id],
+    [hit, chain ? 5 : ok ? 9 : id],
   ]
-  if (chain) for (let i = 1; i < level.count; i++) cues.push([hit + i * 0.128, 5])
+  if (chain) for (let i = 1; i < remaining; i++) cues.push([hit + i * 0.128, 5])
   if (ok && level.kind === 'cups') cues.push([hit + 0.47, 9], [hit + 0.67, 9])
   return {
     duration,
@@ -188,9 +191,10 @@ export function launchMotion(level, run, result) {
         } else {
           // A glancing hit rebounds away from the target. Let the ball
           // clear a raised platform's lip before it falls below its top.
-          const obstacle = ['target', 'soft', 'edge', 'shelf'].includes(impact)
+          const above = impact === 'later' || (impact === 'shelf' && last.x > level.x && level.kind !== 'catch')
+          const obstacle = !above && ['target', 'soft', 'edge', 'shelf'].includes(impact)
           const far = level.kind === 'catch' && last.x > level.x
-          const sign = far || ['ground', 'roof'].includes(impact) ? 1 : -1
+          const sign = above || far || ['ground', 'roof'].includes(impact) ? 1 : -1
           const stopX = obstacle
             ? far
               ? level.x + level.width / 2 + radius + 16
@@ -200,7 +204,9 @@ export function launchMotion(level, run, result) {
           x = last.x + (stopX - last.x) * (2 * progress - progress * progress)
           const blocked =
             obstacle && level.height > 0 && x > edge - radius && (!far || x < level.x + level.width / 2 + radius)
-          const floor = blocked && last.y <= base - radius ? base : ground
+          // After an overshoot the ball stays on the platform. A weak
+          // shot can settle on a tile instead of travelling through it.
+          const floor = impact === 'later' && !chain ? top : above || (blocked && last.y <= base - radius) ? base : ground
           const drop = vy < 0 && impact === 'roof' ? -vy * 0.27 : -Math.min(96, Math.abs(vy) * 0.19)
           const h = Math.max(0, floor - radius - last.y)
           const land = (Math.sqrt(drop ** 2 + 2 * flightGravity * h) - drop) / flightGravity
@@ -208,18 +214,20 @@ export function launchMotion(level, run, result) {
           y = Math.min(floor - radius, last.y + drop * fly + (flightGravity * fly ** 2) / 2)
           if (dt > land) y -= Math.sin(pct((dt - land) / 0.17) * Math.PI) * Math.min(6, h * 0.08)
         }
-        if (chain)
-          for (let i = 0; i < level.count; i++) {
-            const u = pct((dt - i * 0.128) / 0.315)
-            const angle = (i === level.count - 1 ? 90 : i === level.count - 2 ? 79 : 69) * u ** 1.6
-            put('.mTile' + i, `rotate(${angle})`)
-          }
-        if (ok && level.kind === 'cups') scatter(level, dt, put)
-        if (impact === 'soft') {
-          const wiggle = 6 * Math.sin(21 * dt) * Math.exp(-5 * dt)
-          if (level.kind === 'domino') put('.mTile0', `rotate(${wiggle})`)
-          else put('.mCup1', `rotate(${wiggle})`)
+      }
+      // The comparison slider can move backwards across the impact.
+      // At dt = 0, put the targets back in their starting positions.
+      if (chain)
+        for (let i = first; i < level.count; i++) {
+          const u = pct((dt - (i - first) * 0.128) / 0.315)
+          const angle = (i === level.count - 1 ? 90 : i === level.count - 2 ? 79 : 69) * u ** 1.6
+          put('.mTile' + i, `rotate(${angle})`)
         }
+      if (ok && level.kind === 'cups') scatter(level, dt, put)
+      if (impact === 'soft' || (impact === 'later' && !chain)) {
+        const wiggle = 6 * Math.sin(21 * dt) * Math.exp(-5 * dt)
+        if (level.kind === 'domino') put('.mTile' + first, `rotate(${wiggle})`)
+        else put('.mCup1', `rotate(${wiggle})`)
       }
       put('.mLoadBall', move(x, y) + ` rotate(${Math.max(0, Math.min(t, hit + 0.38) - start) * 460})`)
     },
@@ -238,7 +246,7 @@ function trace(root, selector, points) {
   root.querySelector(selector).setAttribute('opacity', selector === '.mTrail' ? 1 : 0.44)
 }
 
-export function aimLauncher(scene, level, run, sounds, shoot, note) {
+export function aimLauncher(scene, level, run, sounds, shoot, note, keyboard = false) {
   const svg = scene.querySelector('.mToy')
   const get = (cls) => scene.querySelector(cls)
   const controller = new AbortController()
@@ -249,7 +257,7 @@ export function aimLauncher(scene, level, run, sounds, shoot, note) {
     frame,
     active = false
   const ready = run.shot ? forecast(level, run.id, run.shot) : null
-  const initial = ready ? ready.why : '向左下拉，綠點亮起便放手。'
+  const initial = () => ready ? ready.why : keyboard ? '方向鍵瞄準，空白鍵發射。' : '向左下拉，綠點亮起便放手。'
   if (ready) trace(scene, '.mLastTrail', ready.points)
   function draw() {
     const [dx, dy] = pull
@@ -263,7 +271,8 @@ export function aimLauncher(scene, level, run, sounds, shoot, note) {
     get('.mPullHint').setAttribute('opacity', 0)
     trace(scene, '.mTrail', shot.points)
     scene.toggleAttribute('data-hit', shot.ok)
-    note(shot.ok ? '對準了，放手！' : dx < 27 ? '向左拉遠一點。' : shot.why)
+    const hit = keyboard ? '對準了，按空白鍵發射！' : '對準了，放手！'
+    note(shot.ok ? hit : dx < 27 ? '向左拉遠一點。' : shot.why)
   }
   function reset() {
     active = false
@@ -279,7 +288,7 @@ export function aimLauncher(scene, level, run, sounds, shoot, note) {
     get('.mPullHint').setAttribute('opacity', 1)
     scene.removeAttribute('data-hit')
     scene.removeAttribute('data-aiming')
-    note(initial)
+    note(initial())
   }
   function update() {
     pull = guidePull(level, run.id, hand.input, hand.tolerance, pull)
@@ -311,6 +320,7 @@ export function aimLauncher(scene, level, run, sounds, shoot, note) {
     const size = Math.max(37, Math.min(60, 24 / svg.getScreenCTM().a))
     if (Math.hypot(p.x - cx, p.y - cy) > size) return
     e.preventDefault()
+    keyboard = false
     if (active) reset()
     start()
     const touch = e.pointerType === 'touch'
@@ -343,13 +353,13 @@ export function aimLauncher(scene, level, run, sounds, shoot, note) {
   listen(scene, 'blur', () => {
     if (active && !hand) reset()
   })
-  scene.setAttribute('aria-description', '方向鍵調節方向和力度。按輸入鍵發射。按退出鍵取消。')
   listen(scene, 'keydown', (e) => {
-    if (hand) return
+    if (hand || get('.mSocket.chosen')) return
     const arrows = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }
     if (!Object.hasOwn(arrows, e.key)) return
     e.preventDefault()
     e.stopPropagation()
+    keyboard = true
     if (!active) {
       start()
       pull = [60, 47]
@@ -360,6 +370,7 @@ export function aimLauncher(scene, level, run, sounds, shoot, note) {
   listen(scene, 'click', (e) => {
     if (e.detail || e.pointerType || hand || get('.mSocket.chosen')) return
     if (active) return release()
+    keyboard = true
     start()
     pull = [60, 47]
     draw()

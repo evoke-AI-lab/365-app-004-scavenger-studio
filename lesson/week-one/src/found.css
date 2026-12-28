@@ -34,6 +34,40 @@
 .w1.found .localHead .wtools {
   gap: 2px;
 }
+/* In the downloadable lesson the original toolbar has six activity buttons
+   plus the guide and presentation controls. Give them their own row when
+   the title and all eight buttons no longer fit together. */
+@media (max-width: 900px) {
+  .w1.found .localHead .mastrow .wbutton {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    gap: 0;
+  }
+  .w1.found .localHead .wtools .wbutton span {
+    position: absolute;
+    clip-path: inset(100%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+}
+@media (max-width: 520px) {
+  .w1.found .localHead .mastrow {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    height: auto;
+    padding-block: 2px;
+    gap: 2px 6px;
+  }
+  .w1.found .localHead .wtools {
+    grid-area: 2 / 1 / 3 / -1;
+    justify-content: space-around;
+    margin: 0;
+  }
+}
 .mHero {
   margin: auto;
   width: 100%;
@@ -734,7 +768,7 @@
   padding: 6px;
 }
 .mMoreLink {
-  min-height: 40px;
+  min-height: 44px;
   font-size: 14px;
   border-width: 1.5px;
   background: #fffdf1b3;
@@ -1019,6 +1053,14 @@
   font-weight: 710;
   font-size: 16px;
 }
+.mField > span small,
+.mQuantity > span small {
+  display: inline-block;
+  color: #49635c;
+  font-size: 14px;
+  font-weight: 550;
+}
+.mQuantity > span small { display: block; }
 .mField :is(input, textarea) {
   width: 100%;
   font-size: 17px;
@@ -1258,7 +1300,7 @@
 }
 .w1.found dialog.mPrint {
   width: min(97vw, 1460px);
-  max-height: calc(100dvh - 12px);
+  max-height: calc(100dvh - max(12px, env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px)));
 }
 .mPrint .wbody {
   padding: 5px 12px;
@@ -1842,9 +1884,6 @@
     height: 27px;
     padding: 4px;
   }
-  .mMoreLink {
-    min-height: 38px;
-  }
   .mBranch.effect:before {
     inset: 1px -5px;
     z-index: -1;
@@ -2204,17 +2243,74 @@
   }
 }
 
+/* Outside the game, the collection and invention tools use the whole
+   document. Let their cards scroll, but keep the header and dialog actions
+   clear of a camera cutout, landscape corners and the home indicator. */
+.w1.found {
+  --m-side: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+}
+.found #app:has(> #mMain:not([data-screen=play])) {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.found #app:has(> #mMain:not([data-screen=play])) > header {
+  padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+}
+.w1.found .mScene,
+.w1.found dialog.wpanel:not(.mCompareRuns) {
+  max-width: calc(100vw - 2 * var(--m-side));
+}
+.w1.found :is(.mScene, .wpanel:not(.mCompareRuns)) :is(.wbutton, .mQuantity input, .mHint summary) {
+  min-width: 44px;
+  min-height: 44px;
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .w1.found dialog.wpanel:not(.mCompareRuns) {
+    --m-bottom: max(6px, env(safe-area-inset-bottom, 0px));
+    margin: auto;
+    inset: 6px var(--m-side) var(--m-bottom);
+    max-height: calc(100dvh - 6px - var(--m-bottom));
+    padding-bottom: 0;
+    border-radius: 16px;
+  }
+  .w1.found dialog.wpanel:not(.mCompareRuns) :is(.whead, .wfoot) {
+    padding-block: 5px;
+    gap: 5px;
+  }
+  .mEmpty button > div { grid-template-columns: repeat(6, 1fr); }
+  .mKit img { max-height: min(27dvh, max(40px, calc(100dvh - 210px))); }
+}
+
 /* Keep both rows in reach for a single, uninterrupted drag. */
 /* The classroom bar changes height with the viewport. Let it size its own
    row so a drag never scrolls the game by the difference in header heights. */
 .found #app:has(> #mMain[data-screen=play]) {
   display: grid;
-  grid-template-rows: auto 1fr;
-  min-height: var(--limit);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  height: var(--limit);
   padding-top: env(safe-area-inset-top, 0px);
 }
 .found #app:has(> #mMain[data-screen=play]) > header {
   padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+}
+/* The game already reserves the top inset. Move the portal's back link
+   below the same inset without adding a second gap above the game. */
+.found:has(#mMain[data-screen=play]) [data-dd365-bar] {
+  position: relative;
+  top: env(safe-area-inset-top, 0px);
+}
+@media (orientation: landscape) and (min-width: 768px) and (max-height: 600px) {
+  .found dd365-bar::part(toolbar) {
+    padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
+  }
+}
+@media (orientation: landscape) and (max-height: 510px) {
+  /* The answer and teaching drawers already have at least 16px on each side. */
+  .found dd365-desk::part(drawer) {
+    padding-inline: max(0px, calc(env(safe-area-inset-left, 0px) - 16px))
+      max(0px, calc(env(safe-area-inset-right, 0px) - 16px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
 }
 #mMain[data-screen=play] {
   display: grid;
@@ -2231,7 +2327,7 @@
   isolation: isolate;
   background: #fff0c7;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
@@ -2258,7 +2354,14 @@
   width: min(53vw, 840px);
   margin-inline-start: max(5vw, env(safe-area-inset-left, 0px));
   padding: 12px 0 var(--foot);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
+/* Keep the controls and the title in flow. On rotation or when the browser
+   bars expand, let the picture shrink before the buttons overlap. */
+.mTable > :not(.mBuild) { flex-shrink: 0; }
+.mPlay .mBuild { min-height: 0; }
 .mPlayTop, .mRoundNav, .mStars, .mGameTitle, .mPrompt, .mWin {
   display: flex;
   align-items: center;
@@ -2483,7 +2586,6 @@
 @media (max-aspect-ratio: 6/5) {
   .mPlay {
     --row: min(21dvh, 36vw, 240px);
-    align-items: flex-end;
   }
   .mStreet {
     height: 62%;
@@ -2496,12 +2598,11 @@
   .mTable {
     margin: 0 auto;
     width: 93%;
+    padding-top: 2.2dvh;
     padding-bottom: max(4dvh, var(--foot));
   }
   .mPlayTop {
-    position: absolute;
-    top: 2.2dvh;
-    width: 93%;
+    margin-bottom: auto;
   }
   .mGameTitle h2 {
     font-size: min(7.8vw, 5.8dvh);
@@ -2533,6 +2634,13 @@
 @media (max-width: 370px) {
   .mPiece { font-size: 14px; }
   .mWin .wbutton { gap: 4px; }
+}
+@media (orientation: portrait) and (max-height: 640px) {
+  .mPlay { --row: min(19dvh, 32vw); }
+  .mTable { padding-block: 8px max(14px, calc(env(safe-area-inset-bottom) + 8px)); }
+  .mGameTitle { margin-top: 10px; }
+  .mPrompt { margin-bottom: 10px; }
+  .mTray, .mWin { margin-top: 14px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   /* The photo stays centred on the exact release point, including on thin parts. */
@@ -2647,33 +2755,11 @@
   .mPrompt { margin-bottom: 1.6dvh; font-size: clamp(17px, 3dvh, 22px); }
   .mTray, .mWin { margin-top: 3dvh; }
 }
-/* In a shallow iPad window let the picture give up a few pixels before
-   pushing the cards into the home indicator or making the page scroll. */
-@media (min-aspect-ratio: 6/5) and (min-height: 601px) {
-  .found #app:has(> #mMain[data-screen=play]) {
-    height: var(--limit);
-    grid-template-rows: auto minmax(0, 1fr);
-  }
-  .mPlay { align-items: stretch; }
-  .mTable {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .mTable > :not(.mBuild) { flex-shrink: 0; }
-  .mPlay .mBuild { min-height: 0; }
-}
-
 /* On a short phone, put three full-width handles beside the toy. The grid
    uses the space left by the actual toolbar and avoids the home indicator. */
 @media (orientation: landscape) and (max-height: 600px) {
-  .found #app:has(> #mMain[data-screen=play]) {
-    height: var(--limit);
-    grid-template-rows: auto minmax(0, 1fr);
-  }
   .mPlay {
     --gap: clamp(8px, 2.8dvh, 16px);
-    align-items: stretch;
   }
   .mStreet { height: 100%; opacity: .4; }
   .mPlay:before {
@@ -2684,15 +2770,16 @@
     padding: 1.8dvh max(3vw, calc(env(safe-area-inset-right, 0px) + 8px))
       max(15px, calc(env(safe-area-inset-bottom, 0px) + 7px)) max(3vw, calc(env(safe-area-inset-left, 0px) + 8px));
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 27%;
-    grid-template-rows: auto auto minmax(0, 1fr);
-    grid-template-areas: 'title nav' 'hint nav' 'scene tray';
-    column-gap: 3vw;
+    /* The trial button can make navigation wider than the tray. Reserve
+       that extra width above the scene, without narrowing the scene. */
+    grid-template-columns: minmax(0, 1fr) max-content 27%;
+    grid-template-rows: auto auto minmax(148px, 1fr);
+    grid-template-areas: 'title nav nav' 'hint nav nav' 'scene scene tray';
+    column-gap: clamp(10px, 2vw, 22px);
     width: min(100%, 1120px);
   }
   .mPlayTop {
     grid-area: nav;
-    position: static;
     align-self: center;
     justify-self: end;
     gap: 8px;
@@ -2738,15 +2825,16 @@
     border-radius: clamp(12px, 3.5dvh, 20px);
   }
   .mPiece {
-    grid-template-columns: 48% 52%;
+    grid-template-columns: minmax(0, 1fr) minmax(52%, max-content);
     grid-template-rows: minmax(0, 1fr);
     font-size: clamp(15px, 4.6dvh, 22px);
     box-shadow: 0 4px #e5ae67, 0 6px 8px #66300b36;
   }
-  .mPiece b { justify-self: start; }
+  .mPiece b { justify-self: start; padding-right: 5px; }
   .mPiece .mLeft {
     top: -6px;
-    right: -5px;
+    left: -5px;
+    right: auto;
     font-size: clamp(13px, 3.6dvh, 18px);
   }
   .mPiece::after { inset: calc(-.5 * var(--gap) - 3px) -8px; }
@@ -3018,6 +3106,7 @@
 .mOpenMap b { white-space: nowrap; }
 .mIsland {
   position: fixed;
+  container: island / size;
   box-sizing: border-box;
   padding: 0;
   inset: 0;
@@ -3106,7 +3195,14 @@
 }
 .mChapter strong { font-weight: 880; }
 .mChapter small { font-size: .6em; color: #ffdf87; font-weight: 720; }
-.mChapter select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 18px; }
+.mChapter select {
+  position: absolute;
+  inset: -3px;
+  width: calc(100% + 6px);
+  height: calc(100% + 6px);
+  opacity: 0;
+  font-size: 18px;
+}
 .mChapter:focus-within { outline: 4px solid orange; }
 .mCount { padding: .45em .75em; gap: .5em; justify-self: start; font-size: clamp(18px,1.85vw,28px); }
 .mCount span { display: flex; gap: .25em; white-space: nowrap; align-items: center; }
@@ -3337,6 +3433,34 @@
   .mExpedition .mWin { gap: min(3dvh,12px); }
   .w1 .mExpedition .mWin .only { padding: .4em; }
 }
+@media (orientation: landscape) and (max-height: 340px) {
+  .mPlay { --gap: 8px; } /* Three 44px cards fit in the 148px tray. */
+  .mTable { padding-block: 4px max(9px, calc(env(safe-area-inset-bottom) + 5px)); }
+  .mPlayTop { margin-bottom: 6px; }
+  .mPrompt { line-height: 1.25; margin-bottom: 4px; }
+  .mGameTitle { gap: 6px; }
+  .mGameTitle .mRating .wicon { width: 18px; }
+  .mExpedition .mWin { gap: 6px; }
+  .w1 .mWin .wbutton { min-height: 44px; padding-block: 3px; }
+}
+/* Two toolbars share the space above the game under the portal. */
+@media (orientation: landscape) and (max-height: 350px) {
+  .found [data-dd365-shell=portal] dd365-bar::part(toolbar) {
+    min-height: 44px;
+    padding-block: 0;
+  }
+  .found [data-dd365-shell=portal] .mTable { padding-top: 2px; }
+  .found [data-dd365-shell=portal] :is(.mPlayTop, .mPrompt) { margin-bottom: 2px; }
+}
+@media (orientation: landscape) and (max-width: 540px) {
+  .mTable { grid-template-areas: 'title nav nav' 'hint hint hint' 'scene scene tray'; }
+  .mGameTitle { flex-direction: column; align-items: start; gap: 2px; }
+  .mGameTitle .mStars { max-width: 100%; }
+  .mPlayTop { margin-bottom: 0; }
+  .mPrompt { font-size: 14px; }
+  .mPiece { font-size: 14px; }
+  .w1 .mWin .wbutton { font-size: 14px; gap: 4px; padding-inline: 4px; }
+}
 @media (prefers-reduced-motion:no-preference) {
   .mExpedition[data-step=won] .mRating .lit { animation: matchPop .45s both; }
   .mExpedition[data-step=won] .mRating .lit:nth-child(2) { animation-delay: .09s; }
@@ -3351,7 +3475,9 @@
 
 /* Three places a child can go, with the map below the shared toolbar. */
 body:has(.mIsland.mWithDesk[open]){overflow:hidden}
-.w1.found .mIsland.mWithDesk{top:var(--m-bar,70px);bottom:auto;height:calc(100dvh - var(--m-bar,70px));z-index:30;outline:0}
+/* The measured top already includes the portal bar. Stretch to the bottom
+   so that space is reserved once, even with a second toolbar above us. */
+.w1.found .mIsland.mWithDesk{top:var(--m-bar,70px);bottom:0;height:auto;z-index:30;outline:0}
 .w1.found .mWithDesk .mJourney{--size:clamp(45px,min(8vw,10dvh),102px)}
 .w1.found .mWithDesk .mMapHeader{top:clamp(8px,1.8dvh,18px)}
 .w1.found .mWithDesk .mMapFooter{bottom:max(1.8dvh,env(safe-area-inset-bottom),9px)}
@@ -3371,26 +3497,34 @@ body:has(.mIsland.mWithDesk[open]){overflow:hidden}
 .mRunHead{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .mRunHead>b{background:#0b6960;border-radius:14px;color:white;display:grid;place-items:center;font-size:18px;width:40px;height:40px;flex:none}
 section+section .mRunHead>b{background:#986127}
-.mRunHead select{font:inherit;font-weight:700;font-size:16px;color:#104741;background-color:#f0f6f1;min-width:0;border:0;padding:10px;border-radius:12px;min-height:44px;width:100%}
+/* WebKit's native select ignores min-height on touch devices. */
+.mRunHead select{font:inherit;font-weight:700;font-size:16px;color:#104741;background-color:#f0f6f1;min-width:0;border:0;padding:8px;border-radius:12px;height:44px;width:100%}
+.w1 .mCompareRuns .wbutton{min-height:44px;min-width:44px}
 .mPairRuns section .mBuild{display:block;position:relative;aspect-ratio:2/1;width:100%;height:auto;isolation:isolate;overflow:hidden;pointer-events:none;opacity:1;border:0;border-radius:12px;padding:0}
 .mPairRuns section .mBuild>.mToy,.mPairRuns section .mBuild>.mSetting{position:absolute;inset:0;width:100%;height:100%}
 .mPairRuns section p{color:#24413c;font-size:16px;line-height:1.6;margin:12px 3px 3px}
 .mRunVerdict{display:inline-block;border-radius:8px;background:#fff0d8;color:#884004;font-size:14px;padding:2px 8px;margin-right:8px}
 .mRunVerdict[data-ok=true]{background:#d6f7df;color:#075d42}
-.mRunTime{display:flex;align-items:center;gap:16px;margin-top:18px;background:white;padding:10px 16px;border-radius:16px}
+.mRunTime{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 250px}
 .mRunTime input[type=range]{min-width:0;flex:1;accent-color:#0a6a5f;height:44px;touch-action:pan-y}
 .mRunTime output{font-variant-numeric:tabular-nums;font-size:16px;font-weight:700;white-space:nowrap}
 .mReviewHint{color:#4c6b65;font-size:14px;display:flex;align-items:center;gap:8px;margin:13px 2px 4px}
 @media (orientation:portrait){
  .w1.found .mWithDesk .mJourney{--size:clamp(46px,min(16vw,7.5dvh),99px)}
  .w1.found .mWithDesk .mTrails{top:6%;height:87%}
+ @container island (max-height: 405px) {
+   .w1.found .mWithDesk .mTrails { top: 11%; height: 77%; }
+ }
 }
-@media (max-width:540px){
+@media (max-width:540px), (orientation:landscape) and (max-width:720px) and (max-height:600px){
  .w1.found .mPlayTop{gap:6px}
  .w1.found .mPlayTop .mNoteBook{font-size:14px;padding:6px 10px;min-height:44px}
  .w1.found .mPlayTop .mNoteBook svg{display:none}
- .w1.found .mPlayTop .mRoundNav .wbutton.only{width:40px;min-width:40px}
+ .w1.found .mPlayTop .mRoundNav .wbutton.only{width:44px;min-width:44px}
  .w1.found .mPlayTop .mOpenMap{font-size:14px;gap:4px}
+ .mPlayTop .mRoundNav b{padding-inline:2px}
+}
+@media (max-width:540px){
  .w1.found .mCompareRuns .wbody{padding:12px}
  .mPairRuns{grid-template-columns:minmax(0,1fr);gap:10px}
  .mPairRuns section{display:grid;grid-template-columns:1.08fr 1fr;gap:9px;padding:10px;border-radius:13px;align-items:center}
@@ -3400,18 +3534,68 @@ section+section .mRunHead>b{background:#986127}
  .mRunHead{margin:0;gap:4px}
  .mRunHead>b{width:23px;height:28px;font-size:14px;border-radius:7px}
  .mRunHead select{font-size:14px;padding:5px}
- .mRunTime{padding:7px;gap:7px;margin-top:10px}
+ .mCompareRuns .wfoot{gap:6px;padding:6px 12px}
+ .mRunTime{gap:7px;flex-basis:100%}
  .mRunTime .wbutton{padding:6px 9px}
 }
 @media(max-width:365px){
  .w1.found .mPlayTop .mOpenMap svg{display:none}
  .w1.found .mPlayTop .mNoteBook{font-size:13px;padding:5px}
  .w1.found .mWithDesk .mChapter small{display:none}
- .w1.found .mWithDesk .mChapterList button{width:40px}
+ .mPairRuns .mRunHead{grid-column:1/-1}
+ .mPairRuns section .mBuild{grid-row:2}
 }
 @media(orientation:landscape) and (max-height:520px){
- .w1.found .mWithDesk .mJourney{--size:clamp(37px,10dvh,52px)}
- .w1.found .mWithDesk .mTrails{top:4%;height:92%}
+ .w1.found .mWithDesk .mJourney{--size:clamp(44px,10dvh,52px)}
+ .w1.found .mWithDesk .mTrails{top:4%;height:calc(92% - env(safe-area-inset-bottom))}
  .w1.found .mWithDesk .mMapHeader{top:5px}
- .w1.found .mWithDesk .mMapFooter{bottom:6px}
+ .w1.found .mWithDesk .mMapFooter{bottom:max(6px, calc(env(safe-area-inset-bottom) + 4px))}
+}
+
+/* On a shallow map the curved trail can cross the chapter controls. Base
+   this on the room below the actual toolbar, including after a rotation. */
+@container island (max-height: 310px) {
+  .w1.found .mIsland .mJourney {
+    --size: 44px;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    justify-items: center;
+    padding: 5px max(10px, env(safe-area-inset-right)) max(9px, calc(env(safe-area-inset-bottom) + 4px))
+      max(10px, env(safe-area-inset-left));
+    overflow-y: auto;
+  }
+  .mIsland .mMapHeader, .mIsland .mMapFooter { position: static; transform: none; }
+  .w1 .mIsland .wbutton.only { width: 44px; height: 44px; }
+  .mIsland .mMapHeader { width: 100%; }
+  .mIsland .mCount { flex-direction: row; gap: 6px; }
+  .mIsland .mCount span + span { font-size: 13px; }
+  .w1.found .mIsland .mTrails {
+    position: relative;
+    inset: auto;
+    width: min(100%, 800px);
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    place-items: center;
+    row-gap: 13px;
+    padding-block: 10px 15px;
+  }
+  .mIsland .mStop, .mIsland .mStop:active { position: relative; inset: auto; transform: none; }
+  .mIsland .mRoad, .mIsland .mMapCat { display: none; }
+}
+@container island (max-height: 250px) and (min-width: 520px) {
+  .w1.found .mIsland .mTrails { grid-template-columns: repeat(10, 1fr); }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .w1.found dialog.mCompareRuns {
+    --side: max(8px, env(safe-area-inset-left), env(safe-area-inset-right));
+    inset: 6px var(--side) max(6px, env(safe-area-inset-bottom));
+    margin: auto;
+    padding-bottom: 0;
+    width: min(1000px, calc(100vw - 2 * var(--side)));
+    max-height: calc(100dvh - 6px - max(6px, env(safe-area-inset-bottom)));
+    border-radius: 16px;
+  }
+  .mCompareRuns :is(.whead, .wfoot) { padding: 5px 12px; gap: 6px; }
+  .w1.found .mCompareRuns .wbody { padding: 10px 12px; }
 }

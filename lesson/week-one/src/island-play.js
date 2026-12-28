@@ -1,6 +1,6 @@
 import { paints, setting } from './build-art.js'
 import { labPaint } from './island-art.js'
-import { experiment, forecast } from './island-physics.js'
+import { experiment, forecast, sling } from './island-physics.js'
 import {
   race,
   raceMotion,
@@ -49,6 +49,28 @@ const cheers = {
   cups: '紙杯倒下了！',
 }
 
+// Supply the same clues as the marks, arrows and loads on the drawing.
+function clues(level) {
+  const { kind, load, rise, zone, wind } = level
+  if (level.flight) {
+    const breeze = wind ? '風向' + (wind > 0 ? '右' : '左') + (Math.abs(wind) > 120 ? '，風較強。' : '。') : ''
+    const obstacle = level.barrier ? '途中有矮牆。' : level.roof ? '上方有障礙。' : ''
+    const ledge = level.height ? '高台高 ' + level.height + ' 格。' : ''
+    return '目標在右方 ' + (level.x - sling.x) + ' 格。' + ledge + breeze + obstacle
+  }
+  switch (kind) {
+    case 'ball':
+    case 'car': return '斜坡高 ' + rise + ' 格，綠線在坡底前方 ' + (zone - 266) + ' 格。'
+    case 'bounce': return '落下高度 ' + rise + ' 格，綠線高 ' + zone + ' 格。'
+    case 'rain': return '下雨 ' + level.drops + ' 滴，綠線是 ' + level.volume + ' 滴。'
+    case 'bridge': return '河寬 ' + level.span + ' 格，小車有 ' + load + ' 箱貨物。'
+    case 'sail': return '風力 ' + wind + ' 級，船上有 ' + load + ' 箱，碼頭在前方 ' + (zone - 127) + ' 格。'
+    case 'float': return '船上有 ' + load + ' 箱，綠線在船底上方 ' + level.draft + ' 格。'
+    case 'scale': return '左邊砝碼有 ' + load + ' 點，離支點 ' + level.left + ' 格。右邊離支點 ' + level.right + ' 格。'
+    case 'lift': return '小熊重量為 ' + load + ' 單位，窗台高 ' + rise + ' 格。'
+  }
+}
+
 export function describeLab(level, row, run, test = false) {
   const ready = row.length === level.sites.length
   const id = run?.id
@@ -64,11 +86,12 @@ export function describeLab(level, row, run, test = false) {
     won: level.code === 'L100' ? '第 100 關成功了！' : cheers[level.kind],
   }[phase]
   const art = paint({ level, row, ready, id })
+  const controls = phase === 'aim' ? '方向鍵調節方向和力度。空白鍵或 Enter 發射。Esc 取消。' : ''
   return {
     phase,
     label,
     result,
-    scene: `<button type="button" class="mBuild mLab ${phase === 'won' ? 'working' : ''}" data-build="${level.code}" data-kind="${level.kind}" data-phase="${phase}" aria-label="${label}${phase === 'won' ? '再看一次' : ''}">
+    scene: `<button type="button" class="mBuild mLab ${phase === 'won' ? 'working' : ''}" data-build="${level.code}" data-kind="${level.kind}" data-phase="${phase}" aria-description="${clues(level) + controls}" aria-label="${label}${phase === 'won' ? '再看一次' : ''}">
     ${setting(place)}<svg aria-hidden="true" class="mToy" viewBox="0 0 720 360" stroke-linejoin="round" stroke-linecap="round">${paints}${labPaint}${art}</svg>
     </button>`,
     play: () => (level.flight ? motion(level, run, result) : motion(level, result)),
@@ -77,8 +100,8 @@ export function describeLab(level, row, run, test = false) {
 
 // Keep a single clock for drawing, contact effects and ending the test.
 // Changing levels, opening a file or undoing a placement disposes of it.
-export function operateLab(lab, level, run, scene, note, sounds, reduced, shoot, done) {
-  if (lab.phase === 'aim') return aimLauncher(scene, level, run, sounds, shoot, note)
+export function operateLab(lab, level, run, scene, note, sounds, reduced, shoot, done, keyboard = false) {
+  if (lab.phase === 'aim') return aimLauncher(scene, level, run, sounds, shoot, note, keyboard)
   if (!lab.result) return
   const nodes = new Map()
   const attr = (sel, key, value) => {
