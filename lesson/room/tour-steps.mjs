@@ -1,5 +1,14 @@
 // Each step lists the preferred control and alternatives for this view.
 const tracks = {
+  island: {
+    id: 'island',
+    steps: [
+      [['visit', '.mIsland[open] .mStop.isHere']],
+      [['chapter', '.mIsland[open] .mChapter']],
+      [['stars', '.mIsland[open] .mCount']],
+    ],
+    keep: false,
+  },
   "invention": {
     "id": "invention",
     "steps": [
@@ -139,6 +148,14 @@ const tracks = {
           ".mExpedition:not([data-step=build]) .mPiece"
         ],
         [
+          "placedItem",
+          ".mTray [data-piece][aria-pressed=true]"
+        ],
+        [
+          "assembled",
+          ".mWin"
+        ],
+        [
           "piece",
           ".mTray [data-piece]:not(:disabled)"
         ],
@@ -148,6 +165,10 @@ const tracks = {
         ]
       ],
       [
+        [
+          "testBuild",
+          ".mWin"
+        ],
         [
           "grab",
           "[data-build=L11].working"
@@ -195,10 +216,17 @@ const tracks = {
     "keep": false
   }
 }
-export function chooseTrack() {
-  if (document.querySelector('#mMain .mLoad')) return null
-  if (document.querySelector(".mMapHead")) return tracks.invention
-  if (document.querySelector(".mCallout")) return tracks.objects
-  if (document.querySelector(".mPitch")) return tracks.home
+// The opening map is an interactive game screen. Only its toolbar-aware,
+// nonmodal variant is safe to guide. A modal above it must still pause us.
+const openingMap = 'dialog.mIsland.mWithDesk[open]'
+export function blocksTutorial(dialog) {
+  return !dialog.matches(openingMap) || dialog.matches(':modal')
+}
+export function chooseTrack(page = document) {
+  if (page.querySelector(openingMap)) return tracks.island
+  if (page.querySelector('#mMain .mLoad')) return null
+  if (page.querySelector(".mMapHead")) return tracks.invention
+  if (page.querySelector(".mCallout")) return tracks.objects
+  if (page.querySelector(".mPitch")) return tracks.home
   return tracks.build
 }

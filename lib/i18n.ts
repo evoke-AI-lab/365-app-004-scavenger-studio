@@ -4574,17 +4574,29 @@ export const dd365Tutorial = {
       "如果已轉到其他工具，可先返回作品，或按「下一步」繼續。"
     ],
     "tips": {
+      "visit": [
+        "選一關，動手組裝",
+        "按藍框內的數字進入關卡，再跟著提示組裝。你也可以選擇其他數字。"
+      ],
+      "chapter": [
+        "想試試另一章嗎？",
+        "按章節名稱打開清單，或用地圖下方的箭嘴換章。每章有十關。"
+      ],
+      "stars": [
+        "看看自己的進度",
+        "星星表示得分，剔號旁的數字表示已完成的關卡數。按地圖上的數字，開始挑戰。"
+      ],
       "read": [
         "先看這一關的提示",
         "看一看要組裝甚麼，再找出圖中還空著的形狀。"
       ],
       "piece": [
         "挑一件材料",
-        "按住一件材料，拖到形狀相同的輪廓才放手。用鍵盤時，選中材料後按 Enter。"
+        "把材料拖到相同形狀的輪廓。使用鍵盤時，選好材料後按空白鍵拿起。"
       ],
       "place": [
-        "把材料放進輪廓",
-        "放錯了可以再拖一次，留意綠色虛線。用鍵盤選好材料後，再按 Enter 放下。"
+        "對準輪廓",
+        "找出綠色虛線，對準後放手。使用鍵盤時，再按一次空白鍵放下。"
       ],
       "again": [
         "看看還差甚麼",
@@ -4677,6 +4689,18 @@ export const dd365Tutorial = {
       "save": [
         "保存進度",
         "按「檔案」再選「儲存進度」。下次選「開啟舊作」便可繼續。"
+      ],
+      "placedItem": [
+        "找出綠色虛線",
+        "把手上的材料放在虛線內。使用鍵盤時，再按一次空白鍵放下。"
+      ],
+      "testBuild": [
+        "試試完成的作品",
+        "看看畫面中的提示。有些作品可以點一下，看看它怎樣運作。"
+      ],
+      "assembled": [
+        "組裝完成",
+        "看看完成後的作品。可以再試一次，或按「下一步」繼續操作教學。"
       ]
     }
   },
@@ -4695,17 +4719,29 @@ export const dd365Tutorial = {
       "Go back to the activity to see this control, or choose Next to continue."
     ],
     "tips": {
+      "visit": [
+        "Pick a level to start building",
+        "Tap the number in the blue frame or choose any other level. The tutorial will guide you as you build."
+      ],
+      "chapter": [
+        "Try another chapter",
+        "Tap the chapter name or use the arrows at the bottom of the map. Each chapter has ten levels."
+      ],
+      "stars": [
+        "Check your progress",
+        "The star shows your score. The tick counts completed levels. Tap any number on the map to play."
+      ],
       "read": [
         "Read the prompt",
         "Check what you are building. Look for the empty outlines in the picture."
       ],
       "piece": [
         "Pick a part",
-        "Drag a part onto the matching outline and release it. With a keyboard, focus a part and press Enter."
+        "Drag a part to its matching outline. With a keyboard, focus the part and press Space to pick it up."
       ],
       "place": [
-        "Fit the outline",
-        "If a part bounces back, look for the green dashed line. After selecting a part with the keyboard, press Enter again to fit it."
+        "Match the outline",
+        "Release the part over the green dashed line. With a keyboard, press Space again to place it."
       ],
       "again": [
         "Check your progress",
@@ -4798,6 +4834,18 @@ export const dd365Tutorial = {
       "save": [
         "Keep your progress",
         "Choose Files and Save progress. Use Open project to continue from the saved file later."
+      ],
+      "placedItem": [
+        "Look for the dashed line",
+        "Fit the part inside the dashed line. With a keyboard, press Space once more to place it."
+      ],
+      "testBuild": [
+        "Try your creation",
+        "Check the instruction on the screen. Some finished objects can be tapped to see how they work."
+      ],
+      "assembled": [
+        "Your build is ready",
+        "Look at the finished design. You can try again or choose Next to continue the tour."
       ]
     }
   }

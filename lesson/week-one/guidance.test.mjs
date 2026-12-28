@@ -4,6 +4,26 @@ import { rounds } from './src/matching.js'
 import { forecast } from './src/island-physics.js'
 import { describeLab } from './src/island-play.js'
 import * as market from './src/market.js'
+import * as guide from '../room/tour-steps.mjs'
+
+test('the opening map has its own tutorial before the level underneath it', () => {
+  const map = 'dialog.mIsland.mWithDesk[open]'
+  const board = { querySelector: s => s === map || s === '.mMapHead' }
+  const track = guide.chooseTrack(board)
+  assert.equal(track.id, 'island')
+  assert.equal(track.steps[0][0][1], '.mIsland[open] .mStop.isHere')
+  assert.equal(guide.chooseTrack({querySelector: () => null}).id, 'build')
+  assert.equal(guide.chooseTrack({querySelector: s => s === '.mMapHead'}).id, 'invention')
+})
+
+test('only the nonmodal opening map lets the guide continue', () => {
+  const dialog = (...names) => ({matches: s => names.includes(s)})
+  const island = 'dialog.mIsland.mWithDesk[open]'
+  assert.equal(guide.blocksTutorial(dialog(island)), false)
+  assert.equal(guide.blocksTutorial(dialog(island, ':modal')), true)
+  assert.equal(guide.blocksTutorial(dialog()), true)
+  assert.equal([dialog(island), dialog(':modal')].some(guide.blocksTutorial), true)
+})
 
 test('a short shot at the pull limit suggests another material instead of an impossible pull', () => {
   for (const n of [40, 70, 75, 79, 90, 99]) {
