@@ -4850,3 +4850,51 @@ export const dd365Tutorial = {
     }
   }
 } as const
+
+// The game keeps its original labels and IDs in saved projects. Only render
+// these names in translation, never rewrite the child's own text or answers.
+const huntEnglish: Record<string, string> = {
+  '組裝闖關': 'Build', '介紹物件': 'Show and tell', '發明圖': 'Design',
+  '返回遊戲': 'Back', '上一關': 'Previous', '下一關': 'Next', '音效': 'Sound',
+  '關卡地圖': 'Level map', '關卡地圖，共 100 關': 'Level map, 100 levels',
+  '選擇章節': 'Choose a chapter', '上一章': 'Previous chapter', '下一章': 'Next chapter',
+  '百關發明之旅': '100 inventions', '第 {n} 章': 'Chapter {n}', '第 {n} 關': 'Level {n}',
+  '{n} 顆星': '{n} stars', '已放好 {n} 件，共 {total} 件': '{n} of {total} parts fitted',
+  '已過 {n} 關，共 100 關，獲得 {total} 顆星': '{n} of 100 levels cleared, {total} stars',
+  '第 {n} 至 {end} 關': 'Levels {n} to {end}',
+  '小貓工房': 'Kitten Workshop', '海邊樂園': 'Seaside Park', '滑行小徑': 'Glide Trail',
+  '小船碼頭': 'Boat Pier', '天秤果園': 'Balance Orchard', '雨水花園': 'Rain Garden',
+  '山谷工場': 'Valley Workshop', '飛行山頂': 'Flight Hill',
+  '燈塔快遞': 'Lighthouse Express', '星光嘉年華': 'Starlight Fair',
+  '小橋試車': 'Bridge crossing', '小溪送貨': 'Creek crossing', '山谷短橋': 'Short bridge',
+  '長橋大考驗': 'Long bridge', '深谷載貨': 'Valley crossing', '燈塔吊橋': 'Lighthouse bridge',
+  '嘉年華車隊': 'Fairground convoy',
+  '紙筒': 'Tube', '雪條棍': 'Craft stick', '色紙': 'Paper', '瓦通紙': 'Cardboard',
+  '按虛線組裝。讓小車安全過橋。': 'Drag each part to its outline.',
+  '選一塊橋面，讓小車過河。': 'Drag a deck across the gap.',
+  '讓小車安全過橋。': 'Can the car cross safely?',
+  '橋面下彎，換較硬的材料。': 'It bent. Try a stiffer deck.',
+  '橋面碰到水，換較硬的材料。': 'It hit the water. Try a stiffer deck.',
+  '河寬 {span} 格，小車有 {load} 箱貨物。': 'River width {span} units. Cargo load {load}.',
+  '組裝{title}。還有 {n} 件。': 'Build {title}. {n} left.',
+  '已拿起{name}，按空白鍵放下。': '{name} selected. Press Space to fit it.',
+  '把{name}拖到綠色虛線內。': 'Drag the part to the green outline.',
+  '再試一次，找找綠色虛線。': 'Try the green outline.',
+  '小車過橋了！': 'The car crossed!', '再看一次': 'Replay',
+  '重新組裝': 'Rebuild', '換材料': 'Swap', '回看試驗': 'Review', '比較試驗': 'Compare',
+  '並排重播': 'Compare runs', '重播': 'Replay', '暫停': 'Pause', '關閉': 'Close',
+  '試驗的播放時間': 'Replay time', '兩次試驗的播放時間': 'Time for both runs',
+  '這次發生了甚麼？換一項條件，再來比較。': 'What happened? Change one thing and compare.',
+  '兩次試驗有何不同？拖動時間軸，找出關鍵一刻。': 'Drag the slider. When do the runs start to differ?',
+  '留意橋面中間下彎的程度。': 'Watch how far the middle of each deck bends.',
+  '只保留最近六次，按先後次序重新編號。': 'Only the last six runs are kept, in order. ',
+  '近期': 'Recent ', '甲': 'A', '乙': 'B', '甲組試驗': 'Run A', '乙組試驗': 'Run B',
+  '第 {n} 次': 'Run {n}', ' 秒': ' s', '成功': 'Crossed', '再試': 'Try again',
+  '{deck}做橋面，小車能過橋': '{deck} held. The car crossed.',
+  '{deck}做橋面，橋面彎至水面': '{deck} touched the water.',
+  '{deck}做橋面，橋面下彎，小車未能過橋': '{deck} bent. The car stopped.',
+}
+export function huntText(locale: Locale, zh: string, values: Record<string, string | number> = {}) {
+  const template = locale === 'en' && Object.hasOwn(huntEnglish, zh) ? huntEnglish[zh] : zh
+  return template.replace(/\{(\w+)\}/g, (match, key) => Object.hasOwn(values, key) ? String(values[key]) : match)
+}

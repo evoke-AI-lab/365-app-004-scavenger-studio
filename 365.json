@@ -5,12 +5,12 @@
     "en": "Show and Tell Hunt"
   },
   "tagline": {
-    "zh-HK": "小貓去野餐，要帶甚麼？",
-    "en": "What should the kitten pack for a picnic?"
+    "zh-HK": "兩座橋都能讓小車過河，哪一座彎得較多？只換橋面，並排重播找證據。",
+    "en": "Two bridges carry the car across. Which bends more? Swap just the deck and replay both runs side by side."
   },
   "description": {
-    "zh-HK": "一百關發明之旅。把樽蓋逐一裝到小車上，再選材料搭橋。拉動橡筋把小球送進杯裏。試試換一種材料，看看結果有甚麼不同。",
-    "en": "Explore 100 hands-on levels. Fit one cap on each wheel, choose a bridge deck and pull back an elastic band to land a ball in a cup. Swap materials to see what changes."
+    "zh-HK": "小車載着一箱貨來到河邊。只用紙筒、雪條棍和紙，你會怎樣搭一座橋？先猜哪個橋面會彎得最多，再動手試。\n\n在第 27 關「小橋試車」，保留橋柱、河寬和貨物，分別用色紙、雪條棍及瓦通紙做橋面。把兩次試車並排重播，停在同一刻，看看車輪下方。即使兩次都能過河，橋面下彎的程度也可能不同。\n\n全套有 100 關，還可以替小車裝車輪、用橡筋把小球送進杯裏。地圖導航及七個小橋關卡支援繁中和英文，其他活動部分內容仍為中文。結果來自教學模擬。兩頁工作紙另附摺紙橋實驗和教師參考。",
+    "en": "A little car has a box to deliver. Can you get it across a river with tubes, craft sticks and paper? Decide which deck you think will bend the most before you build.\n\nIn Level 27, Bridge crossing, keep the supports, gap and load the same. Try paper, a craft stick and cardboard. Replay two runs side by side and pause at the same instant. Look just below the wheels. Even when both decks carry the car across, one can bend more.\n\nExplore 100 levels, from fitting wheels to launching a ball into a cup. The map controls and seven bridge levels are available in English and Traditional Chinese. Some other activities are in Chinese. The game is a simulation. The printable pack includes a real folded-paper experiment and teacher notes."
   },
   "audiences": [
     "teacher",
@@ -27,9 +27,19 @@
   "usesAi": false,
   "licence": "MIT",
   "repoUrl": "https://github.com/evoke-AI-lab/365-app-004-scavenger-studio",
-  "author": "DD365",
+  "author": "Open Starling 365",
   "screenshots": [
-    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-004-scavenger-studio/main/catalogue/preview.webp"
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-004-scavenger-studio/main/catalogue/cover.webp",
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-004-scavenger-studio/main/catalogue/map.webp",
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-004-scavenger-studio/main/catalogue/supports.webp",
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-004-scavenger-studio/main/catalogue/deck.webp",
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-004-scavenger-studio/main/catalogue/paper.webp",
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-004-scavenger-studio/main/catalogue/compare.webp",
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-004-scavenger-studio/main/catalogue/english.webp"
   ],
-  "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-004-scavenger-studio/main/catalogue/icon.png"
+  "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-004-scavenger-studio/main/catalogue/icon.png",
+  "languages": [
+    "zh",
+    "en"
+  ]
 }

@@ -4,7 +4,7 @@ import { page } from './lineup.js'
 import { speech, recorder } from '../../first-five/src/sound.js'
 export const face = '-apple-system, BlinkMacSystemFont, "PingFang HK","Microsoft JhengHei",sans-serif'
 export function studioHead(tools) {
-  return `<header class="mast localHead"><div class="mastrow">${false ? '<a href="./index.html" class="logo" aria-label="返回第一週">' + brand + '</a>' : '<span class="logo">' + brand + '</span>'}<div class="mastname"><span>DD365</span><h1>${esc(page(id).name)}</h1></div><div class="wtools">${tools}</div></div></header>`
+  return `<header class="mast localHead"><div class="mastrow">${false ? '<a href="./index.html" class="logo" aria-label="返回第一週">' + brand + '</a>' : '<span class="logo">' + brand + '</span>'}<div class="mastname"><span>Open Starling 365</span><h1>${esc(page(id).name)}</h1></div><div class="wtools">${tools}</div></div></header>`
 }
 export function pad(w, h = w) {
   const c = document.createElement('canvas')
@@ -80,7 +80,7 @@ export function writeProject(value, title) {
     tell('檔案太大，請先減少相片或錄音。')
     return false
   }
-  dl('DD365-' + title + '.json', data, 'application/json;charset=utf-8')
+  dl('OpenStarling-' + title + '.json', data, 'application/json;charset=utf-8')
   return true
 }
 export function filePicker(accept, receive, capture = false, multiple = false) {

@@ -139,6 +139,9 @@ $('#app').innerHTML =
   ) + `<main id="mMain" aria-label="收買佬遊戲"><div class="mLoad">正在準備攤位…</div></main>`
 const main = $('#mMain')
 const board = playBoard(main, game, syncAddress)
+main.closest('[data-dd365-work]')?.addEventListener('hunt-language', () => {
+  if (mode === 'play') render()
+})
 function opening(s) {
   return `<section class="mHero">
  <div class="mIllustration"><img src="${cart}" draggable="false" alt="橘貓推着一輛載滿材料的小車上街。"></div>

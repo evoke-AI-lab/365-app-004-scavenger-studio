@@ -38,7 +38,7 @@ PORTAL_URL=https://example.invalid pnpm start
 
 Use Node.js 24 and pnpm 10.33.0. The first command block builds a standalone app with no login. Open the localhost link above. The second builds a portal app. Replace the example host at both build and run time. The portal signs each request. Identity credentials never belong in the browser. Health checks are on the app path followed by `/api/health`.
 
-The language of the portal navigation follows the signed-in user or browser. The classroom activities use written Traditional Chinese and retain their original language examples. Use synthetic data for testing. Save work explicitly before closing the tab.
+The language of the portal navigation follows the signed-in user or browser. The level map controls and bridge experiments support both English and Traditional Chinese. Other activities retain their Chinese examples. Use synthetic data for testing. Save work explicitly before closing the tab.
 
 The learning activities are source modules, mounted directly on this Next.js page. Edit the entries below, run `pnpm lesson` and reload during development. Do not edit `public/work`. Keep the registered slug fixed. Check public access to `repoUrl` before portal registration. Clear media separately before redistribution.
 
@@ -57,6 +57,11 @@ MIT 適用於程式碼。第三方程式、標誌、示例錄音、圖像和教�
 ## Guided tutorial
 
 Choose Tutorial on the toolbar for a walkthrough of the current activity. Locate brings the indicated control into view. Use Back and Next or the left and right arrows while the guide has focus. Collapse it for more room or press Escape to exit. Actions you take on the activity still count as edits. Moving through hints never changes a template or saves a file.
+
+## 第 27 關 · Bridge crossing
+從第 3 章「滑行小徑」進入第 27 關「小橋試車」，或在網址加上 `#L27`。地圖按鈕和橋樑試驗可切換中英文，其他活動保留中文教材。拖兩個紙筒和兩支雪條棍到虛線位置，先用色紙做橋面，再改用雪條棍。按「比較試驗」，拖動時間軸到橋中央，觀察兩次試驗中橋面的形狀。這是模擬，不能推論所有紙橋的承重能力。
+
+Open Chapter 3, Glide Trail, and select Level 27, or append `#L27` to the address. Drag two tubes and two craft sticks onto the outlines. Use paper for the deck, then swap only the deck for a craft stick. Choose Compare and drag the slider until both cars reach the middle. Compare how far the decks bend. This simulation does not measure the strength of real bridges.
 
 ## 在課堂試用
 

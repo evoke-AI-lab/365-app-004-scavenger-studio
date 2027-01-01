@@ -63,7 +63,7 @@ function tail(g, w, h) {
   g.moveTo(53, h - 93)
   g.lineTo(w - 53, h - 93)
   g.stroke()
-  label(g, 'DD365    /    '+publication.day+'     收買佬！', 55, h - 50, w * 0.5, 27, forest)
+  label(g, 'Open Starling 365    /    '+publication.day+'     收買佬！', 55, h - 50, w * 0.5, 27, forest)
   label(g, 'SHOW  &  TELL', w - 57, h - 50, w * 0.27, 24, forest, 'right', 770)
 }
 export async function objectCard(q) {
@@ -177,5 +177,5 @@ export async function mapCard(s) {
   return c
 }
 export async function savePicture(c, name) {
-  dl('DD365-收買佬-' + name + '.png', await pngFile(c))
+  dl('OpenStarling-收買佬-' + name + '.png', await pngFile(c))
 }

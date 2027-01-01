@@ -1,3 +1,4 @@
+import { local } from './hunt-language.js'
 import { paints, setting } from './build-art.js'
 import { labPaint } from './island-art.js'
 import { experiment, forecast, sling } from './island-physics.js'
@@ -63,7 +64,7 @@ function clues(level) {
     case 'car': return '斜坡高 ' + rise + ' 格，綠線在坡底前方 ' + (zone - 266) + ' 格。'
     case 'bounce': return '落下高度 ' + rise + ' 格，綠線高 ' + zone + ' 格。'
     case 'rain': return '下雨 ' + level.drops + ' 滴，綠線是 ' + level.volume + ' 滴。'
-    case 'bridge': return '河寬 ' + level.span + ' 格，小車有 ' + load + ' 箱貨物。'
+    case 'bridge': return local('河寬 {span} 格，小車有 {load} 箱貨物。', {span:level.span,load})
     case 'sail': return '風力 ' + wind + ' 級，船上有 ' + load + ' 箱，碼頭在前方 ' + (zone - 127) + ' 格。'
     case 'float': return '船上有 ' + load + ' 箱，綠線在船底上方 ' + level.draft + ' 格。'
     case 'scale': return '左邊砝碼有 ' + load + ' 點，離支點 ' + level.left + ' 格。右邊離支點 ' + level.right + ' 格。'
@@ -77,21 +78,21 @@ export function describeLab(level, row, run, test = false) {
   const [paint, motion, place = 'L02'] = level.flight ? [launcher, launchMotion, 'L06'] : benches[level.kind]
   const result = run ? (level.flight ? run.shot && forecast(level, id, run.shot) : experiment(level, id)) : null
   const phase = !ready ? 'build' : !run ? 'choose' : test ? 'test' : run.win ? 'won' : level.flight ? 'aim' : 'retry'
-  const label = {
+  const label = local({
     build: level.instruction,
     choose: level.select,
     aim: result?.why || '向左下拉，綠點亮起便放手。',
     retry: result?.why,
     test: level.goal,
     won: level.code === 'L100' ? '第 100 關成功了！' : cheers[level.kind],
-  }[phase]
+  }[phase])
   const art = paint({ level, row, ready, id })
   const controls = phase === 'aim' ? '方向鍵調節方向和力度。空白鍵或 Enter 發射。Esc 取消。' : ''
   return {
     phase,
     label,
     result,
-    scene: `<button type="button" class="mBuild mLab ${phase === 'won' ? 'working' : ''}" data-build="${level.code}" data-kind="${level.kind}" data-phase="${phase}" aria-description="${clues(level) + controls}" aria-label="${label}${phase === 'won' ? '再看一次' : ''}">
+    scene: `<button type="button" class="mBuild mLab ${phase === 'won' ? 'working' : ''}" data-build="${level.code}" data-kind="${level.kind}" data-phase="${phase}" aria-description="${clues(level) + controls}" aria-label="${label}${phase === 'won' ? local('再看一次') : ''}">
     ${setting(place)}<svg aria-hidden="true" class="mToy" viewBox="0 0 720 360" stroke-linejoin="round" stroke-linecap="round">${paints}${labPaint}${art}</svg>
     </button>`,
     play: () => (level.flight ? motion(level, run, result) : motion(level, result)),
