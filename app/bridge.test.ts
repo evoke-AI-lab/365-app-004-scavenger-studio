@@ -10,7 +10,9 @@ describe('Bridge classroom', () => {
       expect(source.includes('alt="DD365"')).toBe(false)
     }
     for (const variant of ['logo', 'reverse']) {
-      expect(readFileSync('lesson/room/' + variant + '.svg', 'utf8')).toContain('viewBox="0 0 440 160"')
+      const svg = readFileSync('lesson/room/' + variant + '.svg', 'utf8')
+      expect(svg).toContain('viewBox="0 0 440 160"')
+      expect(svg).toContain('aria-label="Open Starling 365"')
     }
   })
 
