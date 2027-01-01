@@ -3599,3 +3599,10 @@ section+section .mRunHead>b{background:#986127}
   .mCompareRuns :is(.whead, .wfoot) { padding: 5px 12px; gap: 6px; }
   .w1.found .mCompareRuns .wbody { padding: 10px 12px; }
 }
+
+/* Keep long English material names legible after rotation or resizing.
+   Reserve room for the platform's select indicator and both run labels. */
+@media (min-width: 366px) and (max-width: 420px) {
+  .mCompareRuns:lang(en) .mPairRuns section { grid-template-columns: minmax(0, 1fr) minmax(159px, 1fr); }
+  .mCompareRuns:lang(en) .mRunHead select { font-size: 13px; }
+}

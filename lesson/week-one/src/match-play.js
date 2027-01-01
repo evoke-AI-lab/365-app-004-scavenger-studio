@@ -1,3 +1,4 @@
+import { local, english } from './hunt-language.js'
 import cart from '../art/play/cart.webp'
 import { $, $$, icon, btn, on, clamp, reduced } from './dom.js'
 import materialPhotos from '../art/play/build-craft.webp'
@@ -29,7 +30,7 @@ const center = (el) => {
   return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
 }
 const star = (lit) => `<span class="${lit ? 'lit' : ''}">${icon('Star', 32)}</span>`
-const score = (count, total) => `已放好 ${count} 件，共 ${total} 件`
+const score = (count, total) => local('已放好 {n} 件，共 {total} 件',{n:count,total})
 const prompt = (round, done) => {
   const mark =
     done && round.code === 'L11'
@@ -42,18 +43,21 @@ const remaining = (part, row) => part.sites.filter((key) => !row.includes(key)).
 const units = { 1: '個', 2: '支', 3: '段', 5: '支', 8: '個', 9: '個', 12: '個', 14: '塊' }
 const more = (part, left) => `還有 ${left} ${units[part.id]}${part.name}。`
 const describe = (part, left) => part.use + (part.sites.length > 1 ? '。' + more(part, left) : '')
-function card(part, row) {
+function card(part, row, level) {
   const left = remaining(part, row)
   if (!left) return parked
-  return `<button type="button" class="mPiece" data-piece="${part.id}" aria-label="${part.name}" aria-description="${describe(part, left)}" aria-pressed="false">
-    ${sample(part.id)}<b>${part.name}</b>
+  const name = level?.kind === 'bridge' ? local(part.name) : part.name
+  const hint = level?.kind === 'bridge' && english()
+    ? local('組裝{title}。還有 {n} 件。',{title:local(level.name),n:left}) : describe(part,left)
+  return `<button type="button" class="mPiece" data-piece="${part.id}" aria-label="${name}" aria-description="${hint}" aria-pressed="false">
+    ${sample(part.id)}<b>${name}</b>
     ${part.sites.length > 1 ? `<span class="mLeft" aria-hidden="true">×${left}</span>` : ''}
   </button>`
 }
 const win = (next, level, needsGrip = false) => `<div class="mWin">
-  ${btn('mReplay', level || next === 11 ? '重新組裝' : '再玩一次', 'RotateCcw', level ? 'only pale' : 'pale')}
-  ${level ? btn('mRetest', level.choices.length === 1 ? '再射一次' : '換材料', level.choices.length === 1 ? 'Target' : 'RefreshCw', 'pale') : ''}
-  ${next ? btn('mRound', '下一關', 'ArrowRight', 'fill', next, needsGrip ? 'disabled' : '') : btn('mMap', '關卡地圖', 'Map', 'fill')}
+  ${btn('mReplay', level || next === 11 ? local('重新組裝') : '再玩一次', 'RotateCcw', level ? 'only pale' : 'pale')}
+  ${level ? btn('mRetest', level.choices.length === 1 ? '再射一次' : local('換材料'), level.choices.length === 1 ? 'Target' : 'RefreshCw', 'pale') : ''}
+  ${next ? btn('mRound', local('下一關'), 'ArrowRight', 'fill', next, needsGrip ? 'disabled' : '') : btn('mMap', local('關卡地圖'), 'Map', 'fill')}
 </div>`
 
 // Short bursts at the edges keep the finished experiment in view.
@@ -110,12 +114,12 @@ export function playBoard(main, game, syncAddress) {
     const notes=game.read().notes[index]
     return `<div class="mPlayTop">
       <div class="mRoundNav">
-        ${btn('mRound', '上一關', 'ChevronLeft', 'only ghost', (index + rounds.length - 1) % rounds.length)}
+        ${btn('mRound', local('上一關'), 'ChevronLeft', 'only ghost', (index + rounds.length - 1) % rounds.length)}
         ${mapButton(index)}
-        ${btn('mRound', '下一關', 'ChevronRight', 'only ghost', (index + 1) % rounds.length)}
+        ${btn('mRound', local('下一關'), 'ChevronRight', 'only ghost', (index + 1) % rounds.length)}
       </div>
-      ${sounds.available ? btn('mSound', '音效', 'Volume2', 'only mSound', '', `aria-pressed="${sounds.enabled}"`) : ''}
-      ${notes.length?btn('mCompare',notes.length>1?'比較試驗':'回看試驗','NotebookPen','mNoteBook'):''}
+      ${sounds.available ? btn('mSound', local('音效'), 'Volume2', 'only mSound', '', `aria-pressed="${sounds.enabled}"`) : ''}
+      ${notes.length?btn('mCompare',notes.length>1?local('比較試驗'):local('回看試驗'),'NotebookPen','mNoteBook'):''}
     </div>`
   }
   on(
@@ -246,11 +250,11 @@ export function playBoard(main, game, syncAddress) {
       won = phase === 'won',
       busy = phase === 'test'
     const tray = make
-      ? level.parts.map((part) => card(part, row))
+      ? level.parts.map((part) => card(part, row, level))
       : level.choices.map(
           (id) =>
-            `<button type="button" class="mPiece ${run?.id === id ? 'mCurrent' : ''}" data-piece="${id}" aria-label="${materials[id]}" aria-pressed="false" ${busy ? 'disabled' : ''}>
-      ${sample(id)}<b>${materials[id]}</b></button>`
+            `<button type="button" class="mPiece ${run?.id === id ? 'mCurrent' : ''}" data-piece="${id}" aria-label="${level.kind === 'bridge' ? local(materials[id]) : materials[id]}" aria-pressed="false" ${busy ? 'disabled' : ''}>
+      ${sample(id)}<b>${level.kind === 'bridge' ? local(materials[id]) : materials[id]}</b></button>`
         )
     const demo =
       !reduced() && ((make && !row.length) || phase === 'choose')
@@ -258,11 +262,11 @@ export function playBoard(main, game, syncAddress) {
         : ''
     const dots = `<div class="mBuildDots" role="img" aria-label="${score(row.length, level.sites.length)}">${level.sites.map((_, i) => `<i class="${i < row.length ? 'filled' : ''}"></i>`).join('')}</div>`
     const earned = won ? Math.max(1, 3 - run.misses) : 0
-    main.innerHTML = `<section class="mPlay mExpedition" data-step="${phase}" aria-label="${level.name}">
+    main.innerHTML = `<section class="mPlay mExpedition" ${level.kind==='bridge' ? 'data-dd365-follow-language lang="'+(english()?'en':'zh-HK')+'"' : ''} data-step="${phase}" aria-label="${local(level.name)}">
       <img class="mStreet" draggable="false" src="${cart}" alt="">
       <div class="mTable">
         ${navigation(index)}
-        <div class="mGameTitle"><h2>${level.name}</h2>${make ? dots : badges(earned)}</div>
+        <div class="mGameTitle"><h2>${local(level.name)}</h2>${make ? dots : badges(earned)}</div>
         <div class="mPrompt" role="status" aria-live="polite">${icon(won ? 'CircleCheck' : busy ? 'Eye' : phase === 'retry' ? 'RotateCcw' : 'Hand', 24)}<span>${label}</span></div>
         ${lab.scene}
         ${won ? win((index + 1) % rounds.length, level) : `<div class="mTray" data-count="${tray.length}">${demo}${tray.join('')}</div>`}
@@ -361,7 +365,7 @@ export function playBoard(main, game, syncAddress) {
     highlightPart(picked)
     priorPrompt = $('.mPrompt span', main).textContent
     const name = el.getAttribute('aria-label')
-    message(keyboard ? '已拿起' + name + '，按空白鍵放下。' : '把' + name + '拖到綠色虛線內。')
+    message(local(keyboard ? '已拿起{name}，按空白鍵放下。' : '把{name}拖到綠色虛線內。', {name}))
     sounds.unlock()
   }
   function drop(target, keyboard = false) {
@@ -385,7 +389,7 @@ export function playBoard(main, game, syncAddress) {
     } else {
       $('[data-build]', main).classList.add('hint')
       highlightPart(id)
-      message('再試一次，找找綠色虛線。')
+      message(local('再試一次，找找綠色虛線。'))
       if (keyboard) $('[data-piece="' + id + '"]', main)?.focus({ preventScroll: true })
     }
   }

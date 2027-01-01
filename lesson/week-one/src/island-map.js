@@ -1,3 +1,4 @@
+import { local, english } from './hunt-language.js'
 import island from '../art/play/build-island.webp'
 import { $, btn, goTop, icon, on } from './dom.js'
 import { islands } from './island-levels.js'
@@ -113,20 +114,31 @@ function road(points, portrait = false) {
   </svg>`
 }
 export const badges = (n) =>
-  `<span class="mRating" aria-label="${n} 顆星">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'lit' : ''}">${icon('Star', 21)}</i>`).join('')}</span>`
+  `<span class="mRating" aria-label="${local('{n} 顆星', {n})}">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'lit' : ''}">${icon('Star', 21)}</i>`).join('')}</span>`
 export function mapButton(index) {
-  return `<button type="button" class="mOpenMap" aria-label="關卡地圖，共 100 關" title="關卡地圖" data-w="mMap" aria-haspopup="dialog">${icon('Map', 22)}<b>第 ${index + 1} 關</b></button>`
+  return `<button type="button" class="mOpenMap" aria-label="${local('關卡地圖，共 100 關')}" title="${local('關卡地圖')}" data-w="mMap" aria-haspopup="dialog">${icon('Map', 22)}<b>${local('第 {n} 關', {n:index + 1})}</b></button>`
 }
 export function showIsland(game, choose, syncAddress) {
   let chapter = Math.floor(game.index / 10)
   if (document.querySelector('.mIsland[open]')) return
   const d = document.createElement('dialog')
   d.className = 'mIsland'
-  d.setAttribute('aria-label', '百關發明之旅')
+  const underneath = $('#mMain')
+  const leave = () => {
+    d.close()
+    // A dialog close event is queued. The next key press or tap can arrive
+    // before it runs, so release the board as soon as the map closes.
+    if (d.classList.contains('mWithDesk')) underneath.inert = false
+  }
+  const surface = document.querySelector('[data-dd365-work]')
+  const languageChanged = () => draw(chapter)
+  surface?.addEventListener('hunt-language', languageChanged)
   d.style.setProperty('--island', 'url("' + island + '")')
   const total = game.best.reduce((s, v) => s + v, 0)
   const passed = game.best.filter(Boolean).length
   function draw(n, focus) {
+    d.lang = english() ? 'en' : 'zh-HK'
+    d.setAttribute('aria-label', local('百關發明之旅'))
     chapter = (n + islands.length) % islands.length
     const offset = chapter * 10
     const horizon = route(wide, chapter)
@@ -139,26 +151,26 @@ export function showIsland(game, choose, syncAddress) {
       const j = offset + i,
         earned = game.best[j]
       return `<button type="button" data-w="mVisit" data-v="${j}" class="mStop ${earned ? 'isDone' : ''} ${current === i ? 'isHere' : ''}"
-      aria-label="第 ${j + 1} 關，${name}，${earned} 顆星" title="${name}" ${game.index === j ? 'aria-current="step"' : ''}
+      aria-label="${[local('第 {n} 關',{n:j+1}),local(name),local('{n} 顆星',{n:earned})].join(english()?', ':'，')}" title="${local(name)}" ${game.index === j ? 'aria-current="step"' : ''}
       style="--x:${horizon[i][0]}%;--y:${horizon[i][1]}%;--px:${upright[i][0]}%;--py:${upright[i][1]}%">
       ${current === i ? `<svg aria-hidden="true" class="mMapCat" viewBox="0 0 100 85">${photo('kitten', 7, 0, 86, 110)}</svg>` : ''}
       <span class="mToken">${j + 1}</span>${badges(earned)}</button>`
     })
     d.innerHTML = `<div class="mJourney" data-chapter="${chapter + 1}">
       <div class="mMapHeader">
-        <div class="mCount" aria-label="已過 ${passed} 關，共 100 關，獲得 ${total} 顆星">
+        <div class="mCount" aria-label="${local('已過 {n} 關，共 100 關，獲得 {total} 顆星',{n:passed,total})}">
           <span>${icon('Star', 24)}<strong>${total}</strong><small>/ 300</small></span>
           <span>${icon('CircleCheck', 21)}${passed} / 100</span>
         </div>
-        <label class="mChapter"><small>第 ${chapter + 1} 章</small><strong>${islands[chapter]}</strong>${icon('ChevronDown', 21)}
-        <select aria-label="選擇章節">${islands.map((label, i) => `<option value="${i}" ${chapter === i ? 'selected' : ''}>第 ${i + 1} 章　${label}（${10 * i + 1}–${10 * i + 10}）</option>`).join('')}</select></label>
-        ${btn('mCloseMap', '返回遊戲', 'X', 'only')}
+        <label class="mChapter"><small>${local('第 {n} 章',{n:chapter+1})}</small><strong>${local(islands[chapter])}</strong>${icon('ChevronDown', 21)}
+        <select aria-label="${local('選擇章節')}">${islands.map((label, i) => `<option value="${i}" ${chapter === i ? 'selected' : ''}>${local('第 {n} 章',{n:i+1})}　${local(label)}（${10 * i + 1}–${10 * i + 10}）</option>`).join('')}</select></label>
+        ${btn('mCloseMap', local('返回遊戲'), 'X', 'only')}
       </div>
       <div class="mTrails">${road(horizon)}${road(upright, true)}${stations.join('')}</div>
       <div class="mMapFooter">
-        ${btn('mChapterPrev', '上一章', 'ChevronLeft', 'only')}
-        <div class="mChapterList">${islands.map((label, i) => `<button type="button" data-w="mPage" data-v="${i}" class="${chapter === i ? 'active' : ''} ${i < firstPage || i >= firstPage + 4 ? 'far' : ''}" aria-pressed="${chapter === i}" aria-label="第 ${i + 1} 章，${label}，第 ${10 * i + 1} 至 ${10 * i + 10} 關">${i + 1}</button>`).join('')}</div>
-        ${btn('mChapterNext', '下一章', 'ChevronRight', 'only')}
+        ${btn('mChapterPrev', local('上一章'), 'ChevronLeft', 'only')}
+        <div class="mChapterList">${islands.map((label, i) => `<button type="button" data-w="mPage" data-v="${i}" class="${chapter === i ? 'active' : ''} ${i < firstPage || i >= firstPage + 4 ? 'far' : ''}" aria-pressed="${chapter === i}" aria-label="${[local('第 {n} 章',{n:i+1}),local(label),local('第 {n} 至 {end} 關',{n:10*i+1,end:10*i+10})].join(english()?', ':'，')}">${i + 1}</button>`).join('')}</div>
+        ${btn('mChapterNext', local('下一章'), 'ChevronRight', 'only')}
       </div>
     </div>`
     if (focus) $(focus, d)?.focus({ preventScroll: true })
@@ -166,13 +178,13 @@ export function showIsland(game, choose, syncAddress) {
   on(
     {
       mVisit: (v) => {
-        d.close()
+        leave()
         choose(+v)
       },
       mPage: (v) => draw(+v, '.mChapterList .active'),
       mChapterPrev: () => draw(chapter - 1, '[data-w=mChapterPrev]'),
       mChapterNext: () => draw(chapter + 1, '[data-w=mChapterNext]'),
-      mCloseMap: () => d.close(),
+      mCloseMap: leave,
     },
     d
   )
@@ -203,6 +215,7 @@ export function showIsland(game, choose, syncAddress) {
   // The level can change before the dialog's close event is delivered.
   // Share the board's throttled URL writer so we always use the current level.
   d.addEventListener('close', () => {
+    surface?.removeEventListener('hunt-language', languageChanged)
     d.remove()
     syncAddress()
   }, { once: true })
@@ -215,7 +228,6 @@ export function showIsland(game, choose, syncAddress) {
     // Scrolling to the source footer can move the bar above the viewport.
     // Restore it before opening the map locks page scrolling.
     goTop()
-    const underneath=$('#mMain')
     underneath.inert=true
     d.classList.add('mWithDesk')
     const resize=()=>d.style.setProperty('--m-bar',Math.max(0,header.getBoundingClientRect().bottom)+'px')
@@ -226,12 +238,13 @@ export function showIsland(game, choose, syncAddress) {
     observer.observe(underneath)
     d.addEventListener('close', () => {
       observer.disconnect()
+      if (document.querySelector('.mIsland[open]')) return
       underneath.inert = false
       // While the board was inert WebKit could not restore focus on its own.
       if (document.activeElement === document.body)
         $('.mOpenMap', underneath)?.focus({ preventScroll: true })
     }, { once: true })
-    d.addEventListener('keydown',e=>{if(e.key==='Escape')d.close()})
+    d.addEventListener('keydown',e=>{if(e.key==='Escape')leave()})
     d.show()
     resize()
     $('.mStop.isHere',d)?.focus({preventScroll:true})
