@@ -1,3 +1,4 @@
+import { keeps, keptChanged } from '../../kept.mjs'
 // icons: ShoppingBasket Backpack Truck Construction Umbrella Package Castle Theater Ship Grab Scan Search Check CircleHelp Speech MessageSquareText Presentation ArrowBigUpDash MousePointerClick CirclePlus Speech PackageOpen TreeDeciduous ArrowRightLeft Boxes HandHeart ListTree Layers2 Boxes Shapes TestTube2 RefreshCw BookImage
 import { newGame, readGame, rounds } from './matching.js'
 import { downloadReceipt } from '../../first-five/src/download-receipt.js'
@@ -67,11 +68,13 @@ let mode = missionIndex>0?'map':missionIndex===0?'easy':'play',
   pendingFocus = 0
 const fileReceipt=downloadReceipt('project')
 const game = timeline(newGame(loaded), (_, cause) => {
+    if (cause !== 'saved') keptChanged()
     fileReceipt.change(game.dirty()||project.dirty())
     if (cause !== 'saved') render(cause)
   }),
   active = () => (mode === 'play' ? game : project),
   project = timeline(basket(mode === 'map' ? missionIndex : 0), (s, cause) => {
+    if (cause !== 'saved') keptChanged()
     fileReceipt.change(game.dirty()||project.dirty())
     if (cause !== 'saved') render()
   }),
@@ -1001,8 +1004,33 @@ async function printable() {
   )
 }
 
+const workData = () => ({ ...read(), matching: game.read(), playing: mode === 'play', activity: mode })
+function readWork(v, media) {
+  return {
+    studio: parseBasket(v, media),
+    gameState: v.matching ? readGame(v.matching) : newGame(),
+    playing: v.playing === true,
+    activity: v.activity === 'easy' ? 'easy' : '',
+  }
+}
+function putWork({ studio, gameState, playing, activity }, fromFile) {
+  forget()
+  $('.mIsland[open]')?.close()
+  mode = playing ? 'play' : activity || (studio.mission ? 'map' : 'easy')
+  selection = without = 0
+  project.reset(studio, fromFile)
+  game.reset(gameState, fromFile)
+  goTop()
+}
+keeps('hunt', {
+  data: workData,
+  // Photos and voice clips belong only in a local file. Leave the previous safe copy in place.
+  read: (value) => readWork(value, () => { throw Error('Save personal media to a file') }),
+  put: (value) => putWork(value, false),
+})
+
 function save() {
-  const data = { ...read(), matching: game.read(), playing: mode === 'play', activity:mode }
+  const data = workData()
   if (writeProject(data, '收買佬')) {
     if(game.dirty()||project.dirty())fileReceipt.request(()=>{game.saved();project.saved()})
     else tell('請在「下載項目」查看作品檔。')
@@ -1018,14 +1046,10 @@ function files() {
     'mMini',
   )
   const check = async (v, media) => {
-    const s = parseBasket(v, media)
+    const data = readWork(v, media)
+    const s = data.studio
     await checkPhotos([...s.items.map((x) => x.photo), s.mission?.proof.photo])
-    return {
-      studio: s,
-      gameState: v.matching ? readGame(v.matching) : newGame(),
-      playing: v.playing === true,
-      activity:v.activity==='easy'?'easy':'',
-    }
+    return data
   }
   on(
     {
@@ -1034,16 +1058,10 @@ function files() {
         save()
       },
       mOpen: () =>
-        readProject(check, async ({ studio: s, gameState, playing, activity }) => {
+        readProject(check, async (value) => {
           if (!(await (project.dirty() ? project : game).mayLeave())) return
-          forget()
-          $('.mIsland[open]')?.close()
-          mode = playing ? 'play' : activity || (s.mission ? 'map' : 'easy')
-          selection = without = 0
-          project.reset(s)
-          game.reset(gameState)
+          putWork(value, true)
           d.close()
-          goTop()
         }),
       mAddTeam: () =>
         readProject(check, ({ studio: s }) => {
