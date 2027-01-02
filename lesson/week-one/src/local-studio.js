@@ -1,3 +1,4 @@
+import { isKept } from '../../kept.mjs'
 // icons: Aperture Images RotateCw Square Crop RefreshCw SwitchCamera FolderOpen ImagePlus Timer LockKeyhole
 import { $, $$, on, btn, icon, brand, panel, esc, tell, dl, clamp, id, confirmBox } from './dom.js'
 import { page } from './lineup.js'
@@ -157,7 +158,7 @@ export function timeline(initial, changed) {
   // The browser owns the leave dialog and may suppress it. Only request it
   // for outstanding edits, including an undo/redo away from the saved state.
   function warnOnLeave(e) {
-    if (!dirty()) return
+    if (!dirty() || isKept()) return
     e.preventDefault()
     e.returnValue = true
   }
@@ -184,8 +185,9 @@ export function timeline(initial, changed) {
     stamp = ''
     emit('history')
   }
-  function reset(v) {
-    value = saved = v
+  function reset(v, fromFile = true) {
+    value = v
+    if (fromFile) saved = v
     stamp = ''
     undo = []
     redo = []
